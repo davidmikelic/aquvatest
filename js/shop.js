@@ -120,7 +120,7 @@
         '<div class="container shop-hero__inner">' +
           '<p class="eyebrow" data-reveal data-i18n="shop.eyebrow"></p>' +
           '<h1 class="shop-hero__title" id="shop-title" tabindex="-1" data-focus data-reveal style="--d:.06s">' +
-            '<span data-i18n="shop.title1"></span> <span class="hero__title-accent" data-i18n="shop.title2"></span></h1>' +
+            '<span data-i18n="shop.title1"></span></h1>' +
           '<p class="shop-hero__sub" data-reveal style="--d:.14s" data-i18n="shop.sub"></p>' +
           '<ul class="shop-hero__facts" data-reveal style="--d:.2s"><li>Still</li><li>Sparkling</li><li>330 ml</li><li data-i18n="tags.can"></li></ul>' +
         '</div>' +

@@ -552,7 +552,8 @@ html.js .point.is-in::before { transform: scaleX(1); }
 .pin__word {
   position: relative; z-index: 1; flex: none; margin: 0; max-width: min(100%, 18ch);
   font-size: clamp(34px, min(7.2vw, 9.2vh), 132px); font-weight: 500; line-height: .92; letter-spacing: -.04em; text-transform: uppercase;
-  overflow-wrap: anywhere; hyphens: auto;
+  /* Break only between whole words (never "ALUMINI-UM"); sizes below keep the longest word on one line */
+  overflow-wrap: normal; word-break: normal; -webkit-hyphens: manual; hyphens: manual;
 }
 .pin__word--a { align-self: flex-start; opacity: var(--a); transform: translateX(calc((1 - var(--a)) * -10vw)); }
 .pin__word--b { align-self: flex-end; text-align: right; color: var(--sky-3); opacity: var(--b); transform: translateX(calc((1 - var(--b)) * 10vw)); }
@@ -651,8 +652,8 @@ html:not(.js) .philosophy__text .w { color: var(--navy); }
 .footer { position: relative; overflow: hidden; border-top: 1px solid var(--line); padding-top: clamp(48px, 6vw, 80px); background: linear-gradient(180deg, var(--white), var(--sky)); }
 .footer__top { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; align-items: start; }
 .footer__tagline { margin-top: 18px; font-family: var(--serif); font-style: italic; font-size: 24px; color: var(--blue-text); }
-/* Instagram link under the slogan: small and quiet (navy, one line). Hidden until a verified profile URL is set. */
-.footer__social { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13.5px; line-height: 1.2; letter-spacing: .02em; color: var(--ink-soft); transition: color .3s var(--ease); }
+/* Instagram link in the contact column, directly under the e-mail address (one line, quiet navy) */
+.footer__social { display: flex; width: fit-content; align-items: center; gap: 8px; margin-top: 10px; font-size: 14.5px; line-height: 1.2; letter-spacing: .01em; color: var(--ink-soft); transition: color .3s var(--ease); }
 .footer__social svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .footer__social .footer__social-dot { fill: currentColor; stroke: none; }
 .footer__social:hover, .footer__social:focus-visible { color: var(--navy); }
@@ -1027,6 +1028,7 @@ html.geo-pending body { visibility: hidden; animation: geoReveal 0s 1.6s forward
   .footer__brand, .footer__contact { grid-column: auto; }
   .footer__contact { width: 100%; }
   .footer__brand .brand { justify-content: center; }
+  .footer__social { margin-inline: auto; }
   .footer__nav { justify-items: center; }
   .footer-nl { width: 100%; max-width: 420px; margin-inline: auto; }
   .footer-nl .nl-form__consent { width: fit-content; max-width: 100%; margin-inline: auto; text-align: left; }
