@@ -323,23 +323,30 @@ html.menu-open body { overflow: hidden; }
 .hero__meta { display: flex; gap: 18px; font-size: 12.5px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--ink-faint); }
 .hero__meta li + li::before { content: ""; display: inline-block; width: 4px; height: 4px; margin: 0 18px 2px 0; border-radius: 50%; background: var(--sky-3); vertical-align: middle; }
 
-.hero__visual { position: relative; height: clamp(420px, 74vh, 720px); display: flex; align-items: flex-end; justify-content: center; }
-.hero__halo { position: absolute; left: 50%; top: 48%; width: min(40vw, 600px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
+/* The circle and both cans share ONE size: --d (circle diameter). The cans are positioned and sized
+   as fractions of --d around the circle centre, so the whole composition always stays inside the circle
+   (measured silhouettes: worst point ~0.44 d from the centre incl. shadow, float and pointer parallax). */
+.hero__visual { position: relative; height: clamp(420px, 74vh, 720px); display: flex; align-items: flex-end; justify-content: center; --d: min(40vw, 600px); }
+@supports (width: 1cqmin) {
+  .hero__visual { container-type: size; --d: min(96cqmin, 600px); }   /* follows the space actually available */
+}
+.hero__halo { position: absolute; left: 50%; top: 50%; width: var(--d); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%;
   background: radial-gradient(circle at 50% 40%, var(--white) 0%, var(--sky) 55%, var(--sky-2) 100%); box-shadow: inset 0 -30px 80px rgba(11, 114, 224, .08); }
 .hero__halo span { position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(11, 114, 224, .16); animation: halo 7s var(--ease) infinite; opacity: 0; }
 .hero__halo span:nth-child(2) { animation-delay: 2.3s; }
 .hero__halo span:nth-child(3) { animation-delay: 4.6s; }
 @keyframes halo { 0% { transform: scale(.9); opacity: 0; } 25% { opacity: 1; } 100% { transform: scale(1.45); opacity: 0; } }
 
-.hero__can { position: absolute; bottom: 4%; will-change: transform; }
+.hero__can { position: absolute; will-change: transform; }
 .hero__can img { width: 100%; filter: drop-shadow(0 30px 40px rgba(10, 42, 107, .18)) drop-shadow(0 8px 12px rgba(10, 42, 107, .1)); }
 .hero__can::after { /* contact shadow */
   content: ""; position: absolute; left: 12%; right: 12%; bottom: -3%; height: 6%; border-radius: 50%;
   background: radial-gradient(closest-side, rgba(10, 42, 107, .3), transparent); filter: blur(4px); z-index: -1;
 }
-/* Widths are also capped by viewport height so the cans never outgrow their box on short windows */
-.hero__can--front { width: min(clamp(150px, 15.5vw, 300px), 34vh); left: 50%; margin-left: -2%; z-index: 2; }
-.hero__can--back  { width: min(clamp(126px, 13vw, 252px), 28.5vh); right: 50%; margin-right: 4%; bottom: 10%; z-index: 1; }
+/* Box = 1 : 2 image (visible can ~74% x 96% of it). Front: visible height 0.68 d, centre (+0.105 d, +0.02 d);
+   back: 0.84 x front, centre (-0.135 d, -0.04 d). left/top = centre - half the box. */
+.hero__can--front { width: calc(var(--d) * .355); left: calc(50% - var(--d) * .0725); top: calc(50% - var(--d) * .335); z-index: 2; }
+.hero__can--back  { width: calc(var(--d) * .298); left: calc(50% - var(--d) * .284); top: calc(50% - var(--d) * .338); z-index: 1; }
 .hero__can--front .hero__can-float { transform: rotate(4deg); }
 .hero__can--back .hero__can-float { transform: rotate(-7deg); }
 .hero__can-float { animation: float 7s ease-in-out infinite; animation-delay: var(--float-d, 0s); }
@@ -376,10 +383,8 @@ html.js.ready .hero [data-hero="6"][data-hero] { transition-delay: .9s; transfor
   .hero__eyebrow { margin-bottom: 18px; }
   .hero__sub { margin-top: 18px; }
   .hero__actions { margin-top: 28px; gap: 18px; }
-  .hero__visual { height: clamp(340px, 54svh, 500px); }
-  .hero__halo { width: min(86vw, 440px); }
-  .hero__can--front { width: min(clamp(124px, 34vw, 200px), calc(clamp(340px, 54svh, 500px) * .44)); }
-  .hero__can--back  { width: min(clamp(104px, 28.5vw, 168px), calc(clamp(340px, 54svh, 500px) * .37)); }
+  .hero__visual { height: clamp(340px, 54svh, 500px); --d: min(86vw, 440px); }
+  @supports (width: 1cqmin) { .hero__visual { --d: min(96cqmin, 600px); } }
   .hero__word { font-size: 38vw; bottom: auto; top: 46%; }
   .scroll-cue { display: none; }
 }

@@ -223,13 +223,18 @@
   function updateHeader(y) {
     if (!header) return;
     if (!headerReady) { lastY = y; headerReady = true; }
-    header.classList.toggle("is-scrolled", y > 12);
+    /* The fixed bar hides on scroll-down as soon as the page leaves the top (same point where it
+       turns frosted), so it never sits on top of the hero heading; it returns on scroll-up. */
+    var scrolled = y > 12;
+    header.classList.toggle("is-scrolled", scrolled);
     var goingDown = y > lastY + 4, goingUp = y < lastY - 4;
     if (!doc.classList.contains("menu-open")) {
-      if (goingDown && y > 420) header.classList.add("is-hidden");
-      else if (goingUp || y < 420) header.classList.remove("is-hidden");
+      if (goingDown && scrolled) header.classList.add("is-hidden");
+      else if (goingUp || !scrolled) header.classList.remove("is-hidden");
     }
-    lastY = y;
+    /* Only move the reference point once a direction is decided: a slow scroll (< 4px per
+       frame) still adds up and hides the header instead of being ignored frame by frame. */
+    if (goingDown || goingUp) lastY = y;
   }
 
   var navLinks = $$(".nav__link");
@@ -386,6 +391,7 @@
   var parallaxEls = $$("[data-parallax]");
   var pin = $("#pin");
   var heroCans = $$(".hero__can");
+  var heroHalo = $(".hero__halo");
   var hero = $(".hero");
   var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   var ticking = false;
@@ -398,6 +404,7 @@
     ticking = false;
     /* Phase 1 — geometry reads (no style writes yet). */
     var y = window.scrollY, vh = window.innerHeight;
+    var haloScale = heroHalo ? heroHalo.offsetWidth / 600 : 1;   // parallax shrinks with the circle
     var pinRect = null, pinH = 0, pinVisible = false;
     if (pin && !reduceMotion) {
       pinRect = pin.getBoundingClientRect();
@@ -419,15 +426,18 @@
       el.style.transform = "translate3d(-50%," + (y * speed).toFixed(1) + "px,0)";
     });
 
-    // Hero cans: pointer depth + scroll drift
+    // Hero cans: pointer depth (small, per can) + scroll drift (shared with the circle, so the
+    // two cans never drift out of the circle while scrolling)
     if (y < vh * 1.2) {
       pointer.x += (pointer.tx - pointer.x) * 0.08;
       pointer.y += (pointer.ty - pointer.y) * 0.08;
+      var drift = -y * 0.12;
       heroCans.forEach(function (c) {
-        var d = parseFloat(c.getAttribute("data-depth")) || 10;
-        var sx = pointer.x * d, sy = pointer.y * d - y * d * 0.006;
+        var d = (parseFloat(c.getAttribute("data-depth")) || 10) * haloScale;
+        var sx = pointer.x * d, sy = pointer.y * d + drift;
         c.style.transform = "translate3d(" + sx.toFixed(2) + "px," + sy.toFixed(2) + "px,0)";
       });
+      if (heroHalo) heroHalo.style.translate = "0 " + drift.toFixed(2) + "px";
       if (Math.abs(pointer.tx - pointer.x) > 0.001 || Math.abs(pointer.ty - pointer.y) > 0.001) requestTick();
     }
 
