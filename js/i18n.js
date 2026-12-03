@@ -41,7 +41,7 @@ window.AQUVA_I18N = {
     "products.title1": "Negazirana ili gazirana.",
     "products.title2": "Vaš izbor.",
     "products.lead1": "Obje dolaze u aluminijskoj limenci od 330 ml.",
-    "products.lead2": "Odaberite onu koja Vam najviše odgovara.",
+    "products.lead2": "Odaberite onu koja vam najviše odgovara.",
     "tags.can": "Aluminijska limenka",
     "still.type": "Negazirana",
     "still.tagline": "Negazirana voda.",
