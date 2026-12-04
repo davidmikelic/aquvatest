@@ -911,9 +911,6 @@ html.drawer-open body { overflow: hidden; }
 .check input:checked + .check__box svg { opacity: 1; }
 .check input:focus-visible + .check__box { outline: 2px solid var(--blue); outline-offset: 3px; }
 
-/* First visit: hold the page for the short country check (failsafe reveal after 1.6s) */
-html.geo-pending body { visibility: hidden; animation: geoReveal 0s 1.6s forwards; }
-@keyframes geoReveal { to { visibility: visible; } }
 
 /* =========================================================================
    COOKIE CONSENT
@@ -1082,3 +1079,73 @@ html.geo-pending body { visibility: hidden; animation: geoReveal 0s 1.6s forward
 .to-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 861px) { .to-top { right: 28px; bottom: 28px; width: 52px; height: 52px; } }
 .nl-form__hp { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+
+/* =========================================================================
+   PRE-LAUNCH SCREEN — the first view after the loader on every fresh visit.
+   html.launch-on shows it and html.launch-lock locks the page (both set before
+   first paint); the site underneath is inert until "Discover AQUVA".
+   ========================================================================= */
+.launch { display: none; }
+html.js.launch-on .launch {
+  position: fixed; inset: 0; z-index: 100; display: grid; isolation: isolate;
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--header-h) auto minmax(0, 1fr) auto;
+  justify-items: center; align-items: center; row-gap: clamp(12px, 2.4vh, 30px);
+  padding-bottom: calc(clamp(22px, 4.6vh, 54px) + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, var(--white) 0%, var(--sky) 100%); color: var(--navy);
+  overflow: hidden; overscroll-behavior: contain; touch-action: none; outline: none;
+  transition: opacity .9s var(--ease), visibility 0s linear .9s;
+}
+html.launch-lock, html.launch-lock body { overflow: hidden; }
+.launch__glow { position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none; }
+.launch__glow--a { width: 62vmax; height: 62vmax; right: -20vmax; top: -24vmax; background: radial-gradient(circle, var(--sky-2), transparent 68%); }
+.launch__glow--b { width: 46vmax; height: 46vmax; left: -18vmax; bottom: -22vmax; background: radial-gradient(circle, rgba(185, 215, 247, .7), transparent 70%); }
+/* Logo row lines up with the header logo */
+.launch__top { justify-self: stretch; width: calc(100% - 2 * var(--header-x, var(--gutter))); height: 100%; margin-inline: auto; display: flex; align-items: center; }
+@media (min-width: 1200px) { .launch { --header-x: clamp(20px, 2.2vw, 44px); } }
+.launch__head { max-width: 100%; padding-inline: var(--gutter); text-align: center; }
+.launch__eyebrow { justify-content: center; }
+.launch__title {
+  margin-top: clamp(8px, 1.4vh, 16px); font-size: clamp(30px, min(5vw, 7.2vh), 92px); font-weight: 500;
+  line-height: 1.04; letter-spacing: -.02em; text-transform: uppercase; color: var(--navy); text-wrap: balance;
+}
+.launch__visual { margin: 0; justify-self: stretch; align-self: stretch; min-height: 0; display: flex; align-items: center; justify-content: center; padding-inline: var(--gutter); }
+.launch__img {
+  display: block; width: auto; height: auto; max-width: min(100%, 1520px); max-height: 100%;
+  border-radius: clamp(14px, 1.6vw, 26px); box-shadow: 0 40px 80px -42px rgba(10, 42, 107, .5), 0 0 0 1px rgba(255, 255, 255, .7);
+}
+.launch__cta { --h: 52px; padding: 0 24px 0 28px; font-size: 12.5px; letter-spacing: .24em; box-shadow: 0 18px 36px -20px rgba(10, 42, 107, .6); }
+.launch__cta:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+/* Entrance after the loader, exit after the CTA */
+html.js.launch-on .launch__top, html.js.launch-on .launch__head, html.js.launch-on .launch__visual, html.js.launch-on .launch__foot {
+  opacity: 0; transform: translateY(18px); transition: opacity 1s var(--ease), transform 1.2s var(--ease);
+}
+html.js.launch-on.launch-in .launch__top, html.js.launch-on.launch-in .launch__head,
+html.js.launch-on.launch-in .launch__visual, html.js.launch-on.launch-in .launch__foot { opacity: 1; transform: none; }
+html.js.launch-on.launch-in .launch__head { transition-delay: .08s; }
+html.js.launch-on.launch-in .launch__visual { transition-delay: .18s; }
+html.js.launch-on.launch-in .launch__foot { transition-delay: .32s; }
+html.js.launch-on .launch.is-leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+html.js.launch-on.launch-in .launch.is-leaving .launch__head, html.js.launch-on.launch-in .launch.is-leaving .launch__visual {
+  transform: translateY(-22px) scale(.985); transition-delay: 0s;
+}
+/* Phones in landscape and other short screens: text and CTA beside the photo */
+@media (orientation: landscape) and (max-height: 600px) {
+  html.js.launch-on .launch {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); grid-template-rows: var(--header-h) minmax(0, 1fr) auto;
+    column-gap: clamp(12px, 3vw, 36px); row-gap: 14px; padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .launch__top { grid-column: 1 / -1; }
+  .launch__head { grid-column: 1; grid-row: 2; justify-self: start; align-self: end; padding-inline: var(--gutter) 0; text-align: left; }
+  .launch__eyebrow { justify-content: flex-start; }
+  .launch__title { font-size: clamp(24px, min(4.2vw, 9vh), 46px); }
+  .launch__visual { grid-column: 2; grid-row: 2 / span 2; padding-inline: 0 var(--gutter); }
+  .launch__foot { grid-column: 1; grid-row: 3; justify-self: start; padding-left: var(--gutter); }
+}
+/* Portrait (phones, tablets): title, photo and CTA sit together as one centred group */
+@media (orientation: portrait) {
+  html.js.launch-on .launch { grid-template-rows: var(--header-h) minmax(0, 1fr) auto auto auto minmax(0, 1.2fr); }
+  .launch__head { grid-row: 3; }
+  .launch__visual { grid-row: 4; align-self: center; }
+  .launch__foot { grid-row: 5; margin-top: clamp(6px, 1.8vh, 18px); }
+  .launch__title { font-size: clamp(30px, 8.4vw, 64px); }
+}

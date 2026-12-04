@@ -184,6 +184,8 @@
      Loader → hero entrance
      --------------------------------------------------------------------- */
   function revealHero() {
+    // With the pre-launch screen up, the loader hands over to it; the hero entrance waits for the CTA.
+    if (launch && !launchEntered && doc.classList.contains("launch-on")) { showLaunch(); return; }
     requestAnimationFrame(function () { doc.classList.add("ready"); });
   }
 
@@ -559,46 +561,74 @@
     /* True while something modal or important is open (used by the newsletter popup) */
     isBusy: function () {
       return doc.classList.contains("menu-open") || doc.classList.contains("drawer-open") ||
-        doc.classList.contains("consent-open") || !!$("dialog[open]");
+        doc.classList.contains("consent-open") || doc.classList.contains("launch-lock") || !!$("dialog[open]");
     },
     viewerSlots: function () { return $$("[data-viewer-slot]"); }
   };
 
   /* ---------------------------------------------------------------------
-     Automatic language for first-time visitors
-     Country comes from Cloudflare's first-party /cdn-cgi/trace endpoint on our own
-     domain (only the 2-letter "loc" value is read; nothing is stored or sent on).
-     Fallback: the browser language already chosen in <head>, else English.
-     Never runs if the visitor chose a language, used ?lang=, or was detected before.
+     Pre-launch screen
+     The <head> script sets html.launch-on (screen shown) and .launch-lock (page locked) before
+     first paint on every fresh visit and reload. It appears after the loader; until the CTA the
+     website is inert: no scrolling, no pointer or keyboard focus, hidden from assistive tech.
+     Entering needs no reload and keeps the language chosen in <head> (URL > manual > browser).
      --------------------------------------------------------------------- */
-  var COUNTRY_LANG = { HR: "hr", IT: "it", DE: "de", AT: "de", CH: "de" };
-  function finishGeo() { doc.classList.remove("geo-check", "geo-pending"); }
-  function detectCountryLanguage() {
-    if (!doc.classList.contains("geo-check")) return;
-    var done = false;
-    var fallback = (window.AQUVA_BOOT && window.AQUVA_BOOT.lang) || "en";
-    function settle(lang) {
-      if (done) return; done = true;
-      if (LANGS.indexOf(lang) < 0) lang = "en";
-      store.set("aquva-lang-auto", lang);              // remembered, but never overrides a manual choice
-      if (!store.get("aquva-lang") && lang !== currentLang) applyLang(lang, false);
-      finishGeo();
-    }
-    var timer = setTimeout(function () { settle(fallback); }, 1500);
-    if (!window.fetch) { clearTimeout(timer); settle(fallback); return; }
-    // Cloudflare-proxied test site (and local testing): Cloudflare's first-party trace endpoint.
-    // Every other host, i.e. production and staging on Plus hosting: the hosting server's own
-    // country hint (api/geo.php, may be empty).
-    var h = location.hostname;
-    var viaTrace = h === "localhost" || h === "127.0.0.1" || /(^|\.)aquva-test\.com$/.test(h);
-    fetch(viaTrace ? "/cdn-cgi/trace" : "/api/geo.php", { cache: "no-store", credentials: viaTrace ? "omit" : "same-origin" })
-      .then(function (r) { if (!r.ok) throw new Error("geo " + r.status); return r.text(); })
-      .then(function (txt) {
-        var m = viaTrace ? /(?:^|\n)loc=([A-Z]{2})/.exec(txt) : /"country":"([A-Z]{2})"/.exec(txt);
-        clearTimeout(timer);
-        settle(m ? (COUNTRY_LANG[m[1]] || "en") : fallback);   // no country known: browser language
-      })
-      .catch(function () { clearTimeout(timer); settle(fallback); });
+  var launch = $("#launch");
+  var launchEntered = false;
+  function siteParts() {
+    return [$(".skip-link"), header, $("#menu"), $("#main"), $(".footer"), $(".to-top")].filter(Boolean);
+  }
+  function setSiteInert(on) {
+    siteParts().forEach(function (el) { if (on) el.setAttribute("inert", ""); else el.removeAttribute("inert"); });
+  }
+  // Fallback for browsers without `inert`: focus that lands in the page (not the screen, the cookie
+  // banner or a dialog) is sent back to the screen.
+  function keepFocusInLaunch(e) {
+    var t = e.target;
+    if (!launch || launch.contains(t) || (t.closest && t.closest(".consent, dialog"))) return;
+    launch.focus({ preventScroll: true });
+  }
+  function showLaunch() {
+    if (!launch || launchEntered) return;
+    requestAnimationFrame(function () { doc.classList.add("launch-in"); });
+    launch.focus({ preventScroll: true });
+  }
+  function enterSite() {
+    if (!launch || launchEntered) return;
+    launchEntered = true;
+    store.set("aquva-entered", "1", true);           // pages of the site opened from here skip the screen
+    document.removeEventListener("focusin", keepFocusInLaunch, true);
+    setSiteInert(false);
+    doc.classList.remove("launch-lock");
+    // Arrived with a section link (e.g. /#contact): go there; otherwise start at the top
+    var id = location.hash.length > 1 ? decodeURIComponent(location.hash.slice(1)) : "";
+    var target = id && id !== "home" ? document.getElementById(id) : null;
+    if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
+    launch.classList.add("is-leaving");
+    revealHero();                                      // the hero entrance plays while the screen fades
+    var main = $("#main");
+    if (main) main.focus({ preventScroll: true });
+    setTimeout(function () {
+      doc.classList.remove("launch-on", "launch-in");
+      if (launch.parentNode) launch.parentNode.removeChild(launch);
+      requestTick();
+    }, reduceMotion ? 0 : 950);
+  }
+  function initLaunch() {
+    if (!launch) return;
+    if (!doc.classList.contains("launch-on")) { launch.parentNode.removeChild(launch); launch = null; return; }
+    setSiteInert(true);
+    document.addEventListener("focusin", keepFocusInLaunch, true);
+    $("[data-launch-enter]", launch).addEventListener("click", enterSite);
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    // Hold the page at the top while the screen is up: section links (#contact in the URL),
+    // restored scroll positions or programmatic scrolling cannot move the site behind it.
+    var holdTop = function () {
+      if (!launchEntered && (window.scrollX || window.scrollY)) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    };
+    holdTop();
+    window.addEventListener("scroll", holdTop, { passive: true });
+    window.addEventListener("hashchange", holdTop);
   }
 
   /* ---------------------------------------------------------------------
@@ -646,8 +676,8 @@
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(function () { makeBubbles(document); }, 250);
   });
+  initLaunch();
   runIntro();
   requestTick();
-  detectCountryLanguage();
   syncToTop(window.scrollY);
 })();

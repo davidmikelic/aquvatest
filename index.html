@@ -53,19 +53,19 @@
   <link rel="preload" href="assets/fonts/jost-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Preload the intro loader image exactly (no imagesrcset — avoids competing 280/420 downloads). -->
   <link rel="preload" as="image" type="image/webp" href="assets/img/can-still-420.webp">
-  <link rel="stylesheet" href="css/main.css?v=20261203b">
+  <link rel="stylesheet" href="css/main.css?v=20261204a">
   <!-- Instrument Serif is below-the-fold only; load after first paint (font-face only, no layout FOUC). -->
   <link rel="stylesheet" href="css/fonts-serif.css?v=20261122a" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="css/fonts-serif.css?v=20261122a"></noscript>
 
   <script>
-    /* Runs before first paint: enables JS styles, decides whether the intro plays,
-       picks the language (URL > manual choice > earlier auto-detection > browser language;
-       crawlers always get the Croatian default) and writes a self-referencing canonical. */
+    /* Runs before first paint: enables JS styles, decides whether the intro and the pre-launch
+       screen show, picks the language (URL > manual choice > browser/device language, else
+       English; crawlers always get the Croatian default) and writes a self-referencing canonical. */
     (function () {
       var d = document.documentElement, c = ['js'], ok = /^(hr|en|it|de)$/;
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var seen = false, lang = null, src = 'default', urlLang = null;
+      var seen = false, lang = null, src = 'default', urlLang = null, inside = false;
       // UA bots only (not navigator.webdriver): Lighthouse mobile emulates a normal phone UA and
       // must still run the intro like a first visit, otherwise LCP shifts to the heavier hero can.
       var bot = /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|embedly|whatsapp|telegram|headless/i.test(navigator.userAgent);
@@ -73,15 +73,20 @@
       try { urlLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
       if (ok.test(urlLang)) { lang = urlLang; src = 'url'; } else { urlLang = null; }
       if (!lang) { try { var m = localStorage.getItem('aquva-lang'); if (ok.test(m)) { lang = m; src = 'manual'; } } catch (e) {} }
-      if (!lang) { try { var a = localStorage.getItem('aquva-lang-auto'); if (ok.test(a)) { lang = a; src = 'auto'; } } catch (e) {} }
       if (!lang && !bot) {
         var list = navigator.languages || [navigator.language || ''];
         for (var i = 0; i < list.length && !lang; i++) { var k = String(list[i]).slice(0, 2).toLowerCase(); if (ok.test(k)) lang = k; }
-        lang = lang || 'en'; src = 'browser'; c.push('geo-check');
+        lang = lang || 'en'; src = 'browser';
       }
       lang = lang || 'hr';
       c.push(seen || reduce ? 'intro-seen' : 'intro-playing');
-      if (src === 'browser' && (seen || reduce)) c.push('geo-pending'); // the intro loader covers the check otherwise
+      // Pre-launch screen on every fresh visit and reload; skipped only when moving between pages of
+      // the site in this tab after "Discover AQUVA" (same-origin referrer, not a reload).
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        inside = sessionStorage.getItem('aquva-entered') === '1' && document.referrer.indexOf(location.origin + '/') === 0 && !(nav && nav.type === 'reload');
+      } catch (e) {}
+      if (!inside) c.push('launch-on', 'launch-lock');
       if (lang !== 'hr') { c.push('i18n-pending'); d.lang = lang; }
       d.className = c.join(' ');
       window.AQUVA_BOOT = { lang: lang, source: src, urlLang: urlLang };
@@ -93,9 +98,9 @@
       l.href = 'https://www.aquva.hr' + location.pathname.replace(/index\.html$/, '') + (urlLang && urlLang !== 'hr' ? '?lang=' + urlLang : '');
     })();
   </script>
-  <script src="js/i18n.js?v=20261203b" defer></script>
+  <script src="js/i18n.js?v=20261204a" defer></script>
   <script src="js/shop-data.js?v=20261122a" defer></script>
-  <script src="js/main.js?v=20261203b" defer></script>
+  <script src="js/main.js?v=20261204a" defer></script>
   <script src="js/cart.js?v=20261122a" defer></script>
   <script src="js/consent.js?v=20261122a" defer></script>
   <script src="js/newsletter-config.js?v=20261122a" defer></script>
@@ -170,6 +175,35 @@
     <div class="loader__brand">
       <img src="assets/img/aquva-mark-320.webp" alt="" width="320" height="256">
       <span class="wordmark">AQUVA</span>
+    </div>
+  </div>
+
+  <!-- ============ PRE-LAUNCH SCREEN: first view after the loader; the site stays inert until the CTA ============ -->
+  <div class="launch" id="launch" role="dialog" aria-modal="true" aria-labelledby="launch-title" tabindex="-1">
+    <span class="launch__glow launch__glow--a" aria-hidden="true"></span>
+    <span class="launch__glow launch__glow--b" aria-hidden="true"></span>
+    <div class="launch__top">
+      <div class="brand launch__brand">
+        <img class="brand__mark" src="assets/img/aquva-mark-320.webp" alt="" width="320" height="256">
+        <span class="wordmark">AQUVA</span>
+      </div>
+    </div>
+    <div class="launch__head">
+      <p class="eyebrow launch__eyebrow" data-i18n="hero.eyebrow">Voda u limenci</p>
+      <h2 class="launch__title" id="launch-title" data-i18n="launch.title">STIŽE POČETKOM 2027.</h2>
+    </div>
+    <figure class="launch__visual">
+      <img class="launch__img" src="assets/img/aquva-launch-hero-1200.webp"
+           srcset="assets/img/aquva-launch-hero-800.webp 800w, assets/img/aquva-launch-hero-1200.webp 1200w, assets/img/aquva-launch-hero-web-optimized.webp 1745w"
+           sizes="(orientation: portrait) calc(100vw - 2 * clamp(20px, 5vw, 64px)), (max-height: 600px) 54vw, min(calc(100vw - 2 * clamp(20px, 5vw, 64px)), 1520px, calc(149vh - 560px))"
+           width="1745" height="1170" fetchpriority="high" decoding="async"
+           alt="AQUVA Sparkling (gazirana) i AQUVA Still (negazirana) u limenkama od 330 ml" data-i18n-attr="alt:launch.alt">
+    </figure>
+    <div class="launch__foot">
+      <button class="btn btn--primary launch__cta" type="button" data-launch-enter>
+        <span data-i18n="launch.cta">UPOZNAJTE AQUVU</span>
+        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
     </div>
   </div>
 

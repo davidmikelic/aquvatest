@@ -23,6 +23,9 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Održivost",
     "nav.contact": "Kontakt",
 
+    "launch.title": "STIŽE POČETKOM 2027.",
+    "launch.cta": "UPOZNAJTE AQUVU",
+    "launch.alt": "AQUVA Sparkling (gazirana) i AQUVA Still (negazirana) u limenkama od 330 ml",
     "hero.eyebrow": "Voda u limenci",
     "hero.title1": "Novi val",
     "hero.title2": "svježine.",
@@ -255,6 +258,9 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Sustainability",
     "nav.contact": "Contact",
 
+    "launch.title": "LAUNCHING IN EARLY 2027.",
+    "launch.cta": "DISCOVER AQUVA",
+    "launch.alt": "AQUVA Sparkling and AQUVA Still in 330 ml cans",
     "hero.eyebrow": "Water in a can",
     "hero.title1": "New wave",
     "hero.title2": "",
@@ -487,6 +493,9 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Sostenibilità",
     "nav.contact": "Contatti",
 
+    "launch.title": "IN ARRIVO ALL'INIZIO DEL 2027.",
+    "launch.cta": "SCOPRI AQUVA",
+    "launch.alt": "AQUVA Sparkling (frizzante) e AQUVA Still (naturale) in lattine da 330 ml",
     "hero.eyebrow": "Acqua in lattina",
     "hero.title1": "Una nuova onda",
     "hero.title2": "di freschezza.",
@@ -719,6 +728,9 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Nachhaltigkeit",
     "nav.contact": "Kontakt",
 
+    "launch.title": "START ANFANG 2027.",
+    "launch.cta": "AQUVA ENTDECKEN",
+    "launch.alt": "AQUVA Sparkling (sprudelnd) und AQUVA Still (still) in 330-ml-Dosen",
     "hero.eyebrow": "Wasser in der Dose",
     "hero.title1": "Eine neue Welle",
     "hero.title2": "der Frische.",
