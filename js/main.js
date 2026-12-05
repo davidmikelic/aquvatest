@@ -273,8 +273,16 @@
     if (label) burger.setAttribute("aria-label", label);
   }
 
+  /* The header language selector stays usable while the menu is open: it belongs to the menu's focus
+     scope. (Without this the focus trap pulled focus from the globe back to the burger, and that focus
+     change closed the language popup before an option could be clicked.) */
+  var menuGlobe = header ? $("[data-globe]", header) : null;
+  function inMenuScope(el) {
+    return el === burger || (menu && menu.contains(el)) || (menuGlobe && menuGlobe.contains(el));
+  }
   function menuFocusables() {
-    return [burger].concat($$("a, button", menu)).filter(Boolean);
+    var g = menuGlobe ? $$(menuGlobe.classList.contains("is-open") ? ".globe__btn, [data-lang]" : ".globe__btn", menuGlobe) : [];
+    return g.concat([burger]).concat($$("a, button", menu)).filter(Boolean);
   }
 
   function openMenu() {
@@ -315,7 +323,7 @@
     });
     document.addEventListener("focusin", function (e) {
       if (!doc.classList.contains("menu-open")) return;
-      if (e.target === burger || (menu.contains && menu.contains(e.target))) return;
+      if (inMenuScope(e.target)) return;
       var f = menuFocusables();
       if (f[0]) f[0].focus({ preventScroll: true });
     });

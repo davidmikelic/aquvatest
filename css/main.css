@@ -356,13 +356,22 @@ html.menu-open body { overflow: hidden; }
 .line__in { display: block; }
 /* A title line left empty in the current language (EN: single line "New wave") takes no space */
 .hero__title .line:has(> .line__in:empty) { display: none; }
-/* English: "NEW WAVE" above "OF FRESHNESS", each on one line, the two lines centred on each other.
+/* English: "NEW WAVE" above "OF FRESHNESS", each on one line, both lines starting at the same left edge.
    "OF FRESHNESS" is 6.23em wide, so the size is capped at 15.5% of the copy column (cqi). */
 html[lang="en"] .hero__copy { container-type: inline-size; }
-html[lang="en"] .hero__title { width: fit-content; max-width: 100%; text-align: center; }
+html[lang="en"] .hero__title { width: fit-content; max-width: 100%; text-align: left; }
 html[lang="en"] .hero__title .line__in { white-space: nowrap; }
 @supports (width: 1cqi) { html[lang="en"] .hero__title { font-size: min(var(--title-fs), 15.5cqi); } }
 @supports not (width: 1cqi) { html[lang="en"] .hero__title .line__in { white-space: normal; } }
+/* Italian: exactly three lines "UNA NUOVA" / "ONDA DI" / "FRESCHEZZA". The widest line ("UNA NUOVA", 5.6em)
+   used to fill the whole copy column at large sizes, so the ink of its last letter (which reaches past the
+   advance width) was cut by the reveal mask's overflow:hidden. Capping the size at 17% of the column keeps
+   every line ~0.28em inside the column. */
+html[lang="it"] .hero__copy { container-type: inline-size; }
+html[lang="it"] .hero__title .line__in { white-space: nowrap; }
+@supports (width: 1cqi) { html[lang="it"] .hero__title { font-size: min(var(--title-fs), 17cqi); } }
+@supports not (width: 1cqi) { html[lang="it"] .hero__title .line__in { white-space: normal; } }
+html.js.ready .hero .hero__title .line:nth-child(2) > [data-hero] { transition-delay: .095s; }
 .hero__title-accent { color: var(--blue); font-weight: 300; }
 .hero__sub { margin-top: 28px; max-width: 36ch; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.45; color: var(--ink-soft); font-weight: 300; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 34px; margin-top: 42px; }
@@ -515,6 +524,13 @@ html.js.ready .hero [data-hero="6"][data-hero] { transition-delay: .9s; transfor
 .product__desc { margin-top: 14px; color: var(--ink-soft); font-weight: 300; max-width: 44ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .tags li { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+/* Two product columns on a narrow (windowed) desktop: the card is only ~370-400px wide, too narrow for the
+   longest pill rows (HR "ALUMINIJSKA LIMENKA", DE "MIT KOHLENSÄURE" need ~410px), so they wrapped onto a second
+   row. Slightly tighter pills keep all three on one row; same style, colours and borders. */
+@media (min-width: 861px) and (max-width: 1023px) {
+  .product__info .tags { gap: 6px; }
+  .product__info .tags li { padding: 7px 10px; font-size: 11.5px; letter-spacing: .1em; }
+}
 
 @media (max-width: 860px) {
   .product-grid { grid-template-columns: 1fr; gap: 52px; }
