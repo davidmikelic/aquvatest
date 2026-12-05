@@ -5,8 +5,8 @@
    ========================================================================= */
 window.AQUVA_I18N = {
   hr: {
-    "meta.title": "AQUVA D.P. d.o.o. | Voda u aluminijskoj limenci",
-    "meta.description": "AQUVA negazirana i gazirana voda u aluminijskoj limenci od 330 ml. Upoznajte proizvode, zašto smo odabrali aluminij i AQUVA trgovinu.",
+    "meta.title": "AQUVA | Voda u aluminijskoj limenci – stiže početkom 2027.",
+    "meta.description": "AQUVA negazirana i gazirana voda u aluminijskoj limenci od 330 ml. Novi val svježine stiže početkom 2027.",
     "meta.ogLocale": "hr_HR",
 
     "a11y.skip": "Preskoči na sadržaj",
@@ -23,6 +23,8 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Održivost",
     "nav.contact": "Kontakt",
 
+    "launch.badge": "USKORO",
+    "launch.eyebrow": "OSJETI RAZLIKU.",
     "launch.title": "STIŽE POČETKOM 2027.",
     "launch.cta": "UPOZNAJTE AQUVU",
     "launch.alt": "AQUVA Sparkling (gazirana) i AQUVA Still (negazirana) u limenkama od 330 ml",
@@ -240,8 +242,8 @@ window.AQUVA_I18N = {
   },
 
   en: {
-    "meta.title": "AQUVA D.P. d.o.o. | Water in Aluminium Cans",
-    "meta.description": "AQUVA still and sparkling water in a 330 ml aluminium can. Discover the range, why we chose aluminium and the AQUVA shop.",
+    "meta.title": "AQUVA | Water in an aluminium can – launching in early 2027",
+    "meta.description": "AQUVA still and sparkling water in a 330 ml aluminium can. A new wave of freshness, launching in early 2027.",
     "meta.ogLocale": "en_GB",
 
     "a11y.skip": "Skip to content",
@@ -258,12 +260,14 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Sustainability",
     "nav.contact": "Contact",
 
+    "launch.badge": "COMING SOON",
+    "launch.eyebrow": "FEEL THE DIFFERENCE.",
     "launch.title": "LAUNCHING IN EARLY 2027.",
     "launch.cta": "DISCOVER AQUVA",
     "launch.alt": "AQUVA Sparkling and AQUVA Still in 330 ml cans",
     "hero.eyebrow": "Water in a can",
     "hero.title1": "New wave",
-    "hero.title2": "",
+    "hero.title2": "of freshness",
     "hero.sub": "Still and sparkling water in a 330 ml can.",
     "hero.cta": "See the range",
     "hero.scroll": "Scroll",
@@ -475,8 +479,8 @@ window.AQUVA_I18N = {
   },
 
   it: {
-    "meta.title": "AQUVA D.P. d.o.o. | Acqua in lattina di alluminio",
-    "meta.description": "Acqua AQUVA naturale e frizzante in una lattina di alluminio da 330 ml. Scopra la gamma, perché abbiamo scelto l'alluminio e lo shop AQUVA.",
+    "meta.title": "AQUVA | Acqua in lattina di alluminio – in arrivo all'inizio del 2027",
+    "meta.description": "Acqua AQUVA naturale e frizzante in una lattina di alluminio da 330 ml. Una nuova onda di freschezza, in arrivo all'inizio del 2027.",
     "meta.ogLocale": "it_IT",
 
     "a11y.skip": "Vai al contenuto",
@@ -493,6 +497,8 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Sostenibilità",
     "nav.contact": "Contatti",
 
+    "launch.badge": "PROSSIMAMENTE",
+    "launch.eyebrow": "SENTI LA DIFFERENZA.",
     "launch.title": "IN ARRIVO ALL'INIZIO DEL 2027.",
     "launch.cta": "SCOPRI AQUVA",
     "launch.alt": "AQUVA Sparkling (frizzante) e AQUVA Still (naturale) in lattine da 330 ml",
@@ -710,8 +716,8 @@ window.AQUVA_I18N = {
   },
 
   de: {
-    "meta.title": "AQUVA D.P. d.o.o. | Wasser in der Aluminiumdose",
-    "meta.description": "AQUVA stilles und sprudelndes Wasser in der 330-ml-Aluminiumdose. Entdecken Sie das Sortiment, unsere Wahl für Aluminium und den AQUVA Shop.",
+    "meta.title": "AQUVA | Wasser in der Aluminiumdose – Start Anfang 2027",
+    "meta.description": "AQUVA stilles und sprudelndes Wasser in der 330-ml-Aluminiumdose. Eine neue Welle der Frische – Start Anfang 2027.",
     "meta.ogLocale": "de_DE",
 
     "a11y.skip": "Zum Inhalt springen",
@@ -728,6 +734,8 @@ window.AQUVA_I18N = {
     "nav.sustainability": "Nachhaltigkeit",
     "nav.contact": "Kontakt",
 
+    "launch.badge": "DEMNÄCHST",
+    "launch.eyebrow": "SPÜRE DEN UNTERSCHIED.",
     "launch.title": "START ANFANG 2027.",
     "launch.cta": "AQUVA ENTDECKEN",
     "launch.alt": "AQUVA Sparkling (sprudelnd) und AQUVA Still (still) in 330-ml-Dosen",

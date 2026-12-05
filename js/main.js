@@ -193,7 +193,14 @@
     var loader = $("#loader");
     if (!doc.classList.contains("intro-playing") || !loader) { revealHero(); return; }
 
-    var MIN = 2350, MAX = 5000, start = performance.now(), done = false;
+    var MIN = 2900, MAX = 5000, start = performance.now(), done = false;
+    // The minimum counts from when the loader animation actually started (its first frame), not from
+    // when this script ran: on a slow connection the loader may already have played for seconds.
+    try {
+      (loader.getAnimations ? loader.getAnimations({ subtree: true }) : []).forEach(function (a) {
+        if (typeof a.startTime === "number") start = Math.min(start, a.startTime);
+      });
+    } catch (e) {}
     function finish() {
       if (done) return; done = true;
       doc.classList.add("intro-done");

@@ -118,22 +118,31 @@ html.intro-playing:not(.intro-done) body { overflow: hidden; }
 
 /* =========================================================================
    LOADER — a drop falls from a tilted can, ripples, and the logo appears
+   Timeline (s): can tilts in 0.05–0.95 · drop swells at the lip 0.55–0.95 · falls 0.95–1.40 ·
+   impact 1.40 (bloom, ripples, splash) · can drifts away 1.20–1.80 · logo rises 1.50–2.60 ·
+   lettering settles by 2.70 · exit: JS fades the loader after ≥ 2.9 s and once the page has
+   loaded (JS failsafe 5 s, CSS failsafe 6 s), cross-fading into the pre-launch screen.
    ========================================================================= */
 .loader {
-  --lipY: 25vh; --waterY: 64vh;
+  --canW: clamp(70px, min(22vw, 22vh), 116px); --dropW: clamp(15px, 9px + .7vw, 20px);
+  --lipY: max(25vh, var(--canW) * 1.3 + 8px); --waterY: 64vh;   /* the tilted can never reaches the top edge */
   position: fixed; inset: 0; z-index: 150; display: none; overflow: hidden; touch-action: none; overscroll-behavior: contain;
   background: radial-gradient(120% 70% at 50% 72%, var(--sky) 0%, var(--white) 62%);
   /* Failsafe: never block the site, even if JS fails */
   animation: loaderOut .9s 6s var(--ease-io) forwards;
 }
 html.js.intro-playing .loader { display: block; }
-html.intro-done .loader { animation: loaderOut .95s var(--ease-io) forwards; }
-@keyframes loaderOut { to { clip-path: inset(0 0 100% 0); visibility: hidden; } }
+/* Own animation name: re-using loaderOut would only update the running failsafe animation, which is
+   already past .8s, so the loader would vanish in one frame instead of fading. */
+html.intro-done .loader { animation: loaderFade .8s var(--ease-io) forwards; pointer-events: none; }   /* clicks reach the pre-launch screen during the fade */
+@keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
+@keyframes loaderFade { from { opacity: 1; } to { opacity: 0; visibility: hidden; } }
 
+/* The can's lip sits exactly on the centre line at every size (offsets scale with --canW) */
 .loader__pour {
-  position: absolute; left: calc(50% + 23px); top: var(--lipY); width: 116px; margin-left: -58px;
-  transform-origin: 50% 2%; opacity: 0;
-  animation: pour .8s .05s var(--ease) forwards, fadeOut .5s 1.4s ease forwards;
+  position: absolute; left: calc(50% + var(--canW) * .198); top: var(--lipY); width: var(--canW); margin-left: calc(var(--canW) / -2);
+  transform-origin: 50% 2%; opacity: 0; will-change: transform, opacity;
+  animation: pour .9s .05s cubic-bezier(.22, .9, .3, 1) forwards, canAway .6s 1.2s var(--ease-io) forwards;
   filter: drop-shadow(0 18px 24px rgba(10, 42, 107, .14));
 }
 .loader__pour img { width: 100%; }
@@ -141,68 +150,93 @@ html.intro-done .loader { animation: loaderOut .95s var(--ease-io) forwards; }
   from { opacity: 0; transform: translate(-60px, -50px) rotate(60deg); }
   to   { opacity: 1; transform: rotate(116deg); }
 }
-@keyframes fadeOut { to { opacity: 0; } }
+@keyframes canAway {
+  from { opacity: 1; transform: rotate(116deg); }
+  to   { opacity: 0; transform: translate(-14px, -22px) rotate(108deg); }
+}
 
+/* The drop: swells at the lip, stretches as it lets go, falls with gravity, squashes on the water */
 .loader__drop {
-  --dropY: calc(var(--lipY) + 44px);
-  position: absolute; left: 50%; top: var(--dropY); width: 15px; height: 21px; margin-left: -7.5px;
-  transform-origin: 50% 0; opacity: 0;
-  animation: dropForm .38s .62s ease-out forwards, dropFall .46s 1s cubic-bezier(.55, 0, .95, .45) forwards;
+  --dropY: calc(var(--lipY) + var(--canW) * .379);
+  position: absolute; left: 50%; top: var(--dropY); width: var(--dropW); height: calc(var(--dropW) * 1.4); margin-left: calc(var(--dropW) / -2);
+  overflow: visible; transform-origin: 50% 0; opacity: 0; will-change: transform, opacity;
+  filter: drop-shadow(0 3px 5px rgba(11, 114, 224, .3));
+  animation: dropForm .4s .55s cubic-bezier(.3, .7, .4, 1) forwards, dropFall .45s .95s cubic-bezier(.55, 0, .9, .45) forwards;
 }
 @keyframes dropForm {
-  from { opacity: 0; transform: scale(.2, .1); }
-  to   { opacity: 1; transform: scale(.86, 1.08); }
+  0%   { opacity: 0; transform: scale(.2, .12); }
+  60%  { opacity: 1; transform: scale(.82, 1.14); }
+  100% { opacity: 1; transform: scale(.88, 1.04); }
 }
 @keyframes dropFall {
-  0%   { opacity: 1; transform: translateY(0) scale(.86, 1.08); }
-  88%  { opacity: 1; transform: translateY(calc(var(--waterY) - var(--dropY) - 34px)) scale(.78, 1.28); }
-  100% { opacity: 0; transform: translateY(calc(var(--waterY) - var(--dropY) - 10px)) scale(1.4, .35); }
+  0%   { opacity: 1; transform: translateY(0) scale(.88, 1.04); }
+  18%  { transform: translateY(calc((var(--waterY) - var(--dropY)) * .04)) scale(.84, 1.16); }
+  88%  { opacity: 1; transform: translateY(calc(var(--waterY) - var(--dropY) - var(--dropW) * 2.1)) scale(.8, 1.24); }
+  100% { opacity: 0; transform: translateY(calc(var(--waterY) - var(--dropY) - var(--dropW) * .7)) scale(1.45, .32); }
 }
 
+/* Water surface with a faint reflection; it calms once the logo appears */
 .loader__surface {
   position: absolute; left: 50%; top: var(--waterY); width: min(560px, 82vw); height: 1px; margin-left: calc(min(560px, 82vw) / -2);
   background: linear-gradient(90deg, transparent, rgba(11, 114, 224, .38), transparent);
-  transform: scaleX(0); animation: surface 1s .4s var(--ease) forwards;
+  transform: scaleX(0); animation: surface 1s .4s var(--ease) forwards, surfaceCalm .9s 2.1s ease forwards;
+}
+.loader__surface::after {
+  content: ""; position: absolute; left: 12%; right: 12%; top: 1px; height: 26px;
+  background: radial-gradient(50% 100% at 50% 0, rgba(11, 114, 224, .08), transparent);
 }
 @keyframes surface { to { transform: scaleX(1); } }
+@keyframes surfaceCalm { to { opacity: .5; } }
 
-.loader__ripple {
-  position: absolute; left: 50%; top: var(--waterY); width: 240px; height: 46px; margin: -23px 0 0 -120px;
-  border-radius: 50%; border: 1.5px solid rgba(11, 114, 224, .6); opacity: 0; transform: scale(.04);
-  animation: ripple 1.3s calc(1.44s + var(--i) * .15s) cubic-bezier(.15, .6, .3, 1) forwards;
+/* Impact: a soft bloom of light, three calm rings and five fine drops */
+.loader__bloom {
+  position: absolute; left: 50%; top: var(--waterY); width: 240px; height: 64px; margin: -32px 0 0 -120px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(11, 114, 224, .2), rgba(11, 114, 224, 0));
+  opacity: 0; transform: scale(.3); animation: bloom 1.3s 1.38s cubic-bezier(.2, .7, .3, 1) forwards;
 }
-@keyframes ripple { 0% { opacity: .95; transform: scale(.04); } 100% { opacity: 0; transform: scale(1.3); } }
-
+@keyframes bloom { 0% { opacity: 0; transform: scale(.3); } 22% { opacity: 1; } 100% { opacity: 0; transform: scale(1.55); } }
+.loader__ripple {
+  position: absolute; left: 50%; top: var(--waterY); width: 260px; height: 50px; margin: -25px 0 0 -130px;
+  border-radius: 50%; border: 1.25px solid rgba(11, 114, 224, .55); opacity: 0; transform: scale(.04);
+  animation: ripple 1.5s calc(1.4s + var(--i) * .17s) cubic-bezier(.16, .65, .3, 1) forwards;
+}
+@keyframes ripple { 0% { opacity: .9; transform: scale(.04); } 100% { opacity: 0; transform: scale(1.35); } }
 .loader__splash { position: absolute; left: 50%; top: var(--waterY); }
 .loader__splash i {
-  position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; background: var(--blue); opacity: 0;
-  animation: splash .7s 1.44s cubic-bezier(.2, .7, .4, 1) forwards;
+  position: absolute; left: -2.5px; top: -2.5px; width: 5px; height: 5px; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle at 35% 35%, #9CCBF6, var(--blue) 70%);
+  animation: splash .75s 1.4s cubic-bezier(.2, .7, .4, 1) forwards;
 }
 .loader__splash i:nth-child(odd) { width: 4px; height: 4px; }
 @keyframes splash {
   0%   { opacity: 1; transform: translate(0, 0) scale(1); }
-  55%  { opacity: 1; transform: translate(var(--x), var(--y)) scale(.9); }
-  100% { opacity: 0; transform: translate(calc(var(--x) * 1.35), 4px) scale(.4); }
+  55%  { opacity: .95; transform: translate(calc(var(--x) * .85), calc(var(--y) * .85)) scale(.9); }
+  100% { opacity: 0; transform: translate(calc(var(--x) * 1.2), 4px) scale(.4); }
 }
 
-/* Centred across the full viewport width (no left:50% + translateX, no shrink-to-fit),
+/* Logo rises out of the water as it sharpens, with a soft halo; the lettering settles last.
+   Centred across the full viewport width (no left:50% + translateX, no shrink-to-fit),
    so the logo stays centred in every engine, including iOS Safari during font swap. */
 .loader__brand {
-  position: absolute; left: 0; right: 0; top: 44vh; display: flex; flex-direction: column; align-items: center; gap: 18px;
-  transform: translateY(-50%); opacity: 0; pointer-events: none;
-  animation: brandIn 1s 1.58s var(--ease) forwards;
+  position: absolute; left: 0; right: 0; top: 44vh; display: flex; flex-direction: column; align-items: center; gap: clamp(14px, 1.8vh, 20px);
+  transform: translateY(-50%); opacity: 0; pointer-events: none; will-change: transform, opacity, filter;
+  animation: brandIn 1.1s 1.5s cubic-bezier(.2, .7, .1, 1) forwards;
 }
-.loader__brand img { width: 86px; flex: none; }
+.loader__brand::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 280px; height: 280px; margin: -140px 0 0 -140px; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(214, 232, 251, .85), rgba(234, 243, 253, 0));
+}
+.loader__brand img { width: clamp(72px, 4px + 5.6vw, 92px); flex: none; }
 /* Symmetric padding balances the trailing letter-spacing, so the glyphs sit on the true centre */
 .loader__brand .wordmark {
-  font-size: 20px; color: var(--navy); margin: 0; padding-left: .32em; white-space: nowrap;
-  animation: track 1.3s 1.58s var(--ease) both;
+  font-size: clamp(18px, 13px + .5vw, 22px); color: var(--navy); margin: 0; padding-left: .32em; white-space: nowrap;
+  animation: track 1.15s 1.55s cubic-bezier(.2, .7, .1, 1) both;
 }
 @keyframes brandIn {
-  from { opacity: 0; filter: blur(10px); transform: translateY(-38%); }
-  to   { opacity: 1; filter: blur(0); transform: translateY(-50%); }
+  from { opacity: 0; filter: blur(8px); transform: translateY(-40%) scale(.96); }
+  to   { opacity: 1; filter: blur(0); transform: translateY(-50%) scale(1); }
 }
-@keyframes track { from { letter-spacing: .9em; padding-left: .9em; } to { letter-spacing: .32em; padding-left: .32em; } }
+@keyframes track { from { letter-spacing: .8em; padding-left: .8em; opacity: 0; } 35% { opacity: 1; } to { letter-spacing: .32em; padding-left: .32em; opacity: 1; } }
 
 /* =========================================================================
    HEADER & NAV
@@ -310,7 +344,8 @@ html.menu-open body { overflow: hidden; }
 
 .hero__eyebrow { margin-bottom: 26px; }
 .hero__title {
-  font-size: clamp(46px, 7.4vw, 124px); font-weight: 500; line-height: .94; letter-spacing: -.035em; text-transform: uppercase;
+  --title-fs: clamp(46px, 7.4vw, 124px);
+  font-size: var(--title-fs); font-weight: 500; line-height: .94; letter-spacing: -.035em; text-transform: uppercase;
 }
 /* Reveal mask for the hero lines. The top padding holds accents on capitals (Č, Ć, Š, Ž, Đ):
    in Jost they reach ~0.98em above the baseline, more than the tight .94 line-height leaves,
@@ -321,7 +356,13 @@ html.menu-open body { overflow: hidden; }
 .line__in { display: block; }
 /* A title line left empty in the current language (EN: single line "New wave") takes no space */
 .hero__title .line:has(> .line__in:empty) { display: none; }
-html[lang="en"] .hero__title .line__in { white-space: nowrap; }   /* "NEW WAVE" always on one line */
+/* English: "NEW WAVE" above "OF FRESHNESS", each on one line, the two lines centred on each other.
+   "OF FRESHNESS" is 6.23em wide, so the size is capped at 15.5% of the copy column (cqi). */
+html[lang="en"] .hero__copy { container-type: inline-size; }
+html[lang="en"] .hero__title { width: fit-content; max-width: 100%; text-align: center; }
+html[lang="en"] .hero__title .line__in { white-space: nowrap; }
+@supports (width: 1cqi) { html[lang="en"] .hero__title { font-size: min(var(--title-fs), 15.5cqi); } }
+@supports not (width: 1cqi) { html[lang="en"] .hero__title .line__in { white-space: normal; } }
 .hero__title-accent { color: var(--blue); font-weight: 300; }
 .hero__sub { margin-top: 28px; max-width: 36ch; font-size: clamp(18px, 1.6vw, 23px); line-height: 1.45; color: var(--ink-soft); font-weight: 300; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px 34px; margin-top: 42px; }
@@ -394,7 +435,7 @@ html.js.ready .hero [data-hero="6"][data-hero] { transition-delay: .9s; transfor
   .scroll-cue { display: none; }
 }
 @media (max-width: 400px) { .hero__meta { display: none; } }
-@media (min-width: 861px) and (max-height: 760px) { .hero__title { font-size: clamp(44px, 6vw, 96px); } .hero__visual { height: 76vh; } }
+@media (min-width: 861px) and (max-height: 760px) { .hero__title { --title-fs: clamp(44px, 6vw, 96px); } .hero__visual { height: 76vh; } }
 
 /* =========================================================================
    MARQUEE
@@ -1087,7 +1128,7 @@ html.drawer-open body { overflow: hidden; }
    ========================================================================= */
 .launch { display: none; }
 html.js.launch-on .launch {
-  position: fixed; inset: 0; z-index: 100; display: grid; isolation: isolate;
+  position: fixed; inset: 0; z-index: 100; display: grid; isolation: isolate; padding-top: env(safe-area-inset-top);
   grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--header-h) auto minmax(0, 1fr) auto;
   justify-items: center; align-items: center; row-gap: clamp(12px, 2.4vh, 30px);
   padding-bottom: calc(clamp(22px, 4.6vh, 54px) + env(safe-area-inset-bottom));
@@ -1100,7 +1141,21 @@ html.launch-lock, html.launch-lock body { overflow: hidden; }
 .launch__glow--a { width: 62vmax; height: 62vmax; right: -20vmax; top: -24vmax; background: radial-gradient(circle, var(--sky-2), transparent 68%); }
 .launch__glow--b { width: 46vmax; height: 46vmax; left: -18vmax; bottom: -22vmax; background: radial-gradient(circle, rgba(185, 215, 247, .7), transparent 70%); }
 /* Logo row lines up with the header logo */
-.launch__top { justify-self: stretch; width: calc(100% - 2 * var(--header-x, var(--gutter))); height: 100%; margin-inline: auto; display: flex; align-items: center; }
+.launch__top {
+  justify-self: stretch; width: calc(100% - 2 * var(--header-x, var(--gutter))); height: 100%; margin-inline: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); box-sizing: border-box;
+}
+/* "Coming soon" status badge, top right: small outlined pill with a blue dot (no animation) */
+.launch__badge {
+  display: inline-flex; align-items: center; gap: 9px; flex: none; margin: 0; padding: 8px calc(15px - .24em) 8px 13px;
+  border: 1px solid rgba(11, 114, 224, .26); border-radius: 999px; background: rgba(255, 255, 255, .62);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: 0 6px 18px -12px rgba(10, 42, 107, .35);
+  font-size: 11px; font-weight: 500; line-height: 1; letter-spacing: .24em; text-transform: uppercase; color: var(--navy); white-space: nowrap;
+}
+.launch__badge::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(11, 114, 224, .14); }
+@media (max-width: 400px) { .launch__badge { gap: 7px; padding: 7px calc(11px - .18em) 7px 10px; font-size: 10px; letter-spacing: .18em; } }
+@media (max-width: 360px) { .launch__badge { gap: 6px; padding: 6px calc(9px - .12em) 6px 8px; letter-spacing: .12em; } .launch__badge::before { width: 5px; height: 5px; } }
 @media (min-width: 1200px) { .launch { --header-x: clamp(20px, 2.2vw, 44px); } }
 .launch__head { max-width: 100%; padding-inline: var(--gutter); text-align: center; }
 .launch__eyebrow { justify-content: center; }
