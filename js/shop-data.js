@@ -35,7 +35,7 @@ window.AQUVA_SHOP = (function () {
       descKey: "still.desc",
       shopDescKey: "shop.still.short",
       altKey: "alt.still",
-      image: { tiny: "/assets/img/can-still-280.webp", small: "/assets/img/can-still-420.webp", large: "/assets/img/can-still-760.webp" },
+      image: { tiny: "/assets/img/can-still-280.webp", small: "/assets/img/can-still-420.webp", mid: "/assets/img/can-still-520.webp", large: "/assets/img/can-still-760.webp" },
       available: true
     },
     {
@@ -48,7 +48,7 @@ window.AQUVA_SHOP = (function () {
       descKey: "sparkling.desc",
       shopDescKey: "shop.sparkling.short",
       altKey: "alt.sparkling",
-      image: { tiny: "/assets/img/can-sparkling-280.webp", small: "/assets/img/can-sparkling-420.webp", large: "/assets/img/can-sparkling-760.webp" },
+      image: { tiny: "/assets/img/can-sparkling-280.webp", small: "/assets/img/can-sparkling-420.webp", mid: "/assets/img/can-sparkling-520.webp", large: "/assets/img/can-sparkling-760.webp" },
       available: true
     }
   ];

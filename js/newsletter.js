@@ -119,7 +119,7 @@
   popup.innerHTML =
     '<div class="dialog__inner">' +
       '<button class="dialog__close" type="button" data-nl-close data-i18n-attr="aria-label:a11y.close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>' +
-      '<img class="nl-pop__mark" src="/assets/img/aquva-mark-320.webp" alt="" width="320" height="256" loading="lazy">' +
+      '<img class="nl-pop__mark" src="/assets/img/aquva-mark-320.webp" srcset="/assets/img/aquva-mark-160.webp 160w, /assets/img/aquva-mark-320.webp 320w" sizes="54px" alt="" width="320" height="256" loading="lazy">' +
       '<h2 class="nl-pop__title" id="nl-pop-title" data-i18n="nl.title"></h2>' +
       '<p class="nl-pop__text" data-i18n="nl.text"></p>' +
       formHTML("popup", "popup") +

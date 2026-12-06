@@ -49,7 +49,7 @@
       : '<div class="product__rings" aria-hidden="true"><span></span><span></span><span></span></div>';
     return '<div class="product__stage"' + (opts.slot ? ' data-viewer-slot="' + p.id + '"' : "") + '>' +
       '<span class="product__word" aria-hidden="true">' + p.shortName + '</span>' + deco +
-      '<img class="product__can" src="' + p.image.large + '" srcset="' + (p.image.tiny ? p.image.tiny + ' 280w, ' : '') + p.image.small + ' 420w, ' + p.image.large + ' 760w" sizes="' + (opts.sizes || "(max-width: 860px) 38vw, 260px") + '" width="760" height="1520" decoding="async"' + (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" data-i18n-attr="alt:' + p.altKey + '">' +
+      '<img class="product__can" src="' + p.image.large + '" srcset="' + (p.image.tiny ? p.image.tiny + ' 280w, ' : '') + p.image.small + ' 420w, ' + (p.image.mid ? p.image.mid + ' 520w, ' : '') + p.image.large + ' 760w" sizes="' + (opts.sizes || "(max-width: 860px) 38vw, 260px") + '" width="760" height="1520" decoding="async"' + (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' alt="" data-i18n-attr="alt:' + p.altKey + '">' +
       '<span class="product__shadow" aria-hidden="true"></span>' +
     '</div>';
   }
@@ -151,7 +151,7 @@
     return '<section class="pdp product--' + p.id + '"><div class="container">' +
       crumbs(esc(p.name), false) +
       '<div class="pdp__grid">' +
-        '<div class="pdp__media"><div class="product product--' + p.id + ' pdp__product" data-tilt>' + stage(p, { eager: true, slot: true, sizes: "(max-width: 860px) 44vw, 300px" }) + '</div></div>' +
+        '<div class="pdp__media"><div class="product product--' + p.id + ' pdp__product" data-tilt>' + stage(p, { eager: true, slot: true, sizes: "(max-width: 860px) max(126px, min(32vw, 214px)), min(17.7vw, 280px)" }) + '</div></div>' +
         '<div class="pdp__info">' +
           '<p class="product__index"><span data-i18n="' + p.typeKey + '"></span></p>' +
           '<h1 class="pdp__name" tabindex="-1" data-focus>' + productName(p) + '</h1>' +

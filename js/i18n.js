@@ -5,7 +5,7 @@
    ========================================================================= */
 window.AQUVA_I18N = {
   hr: {
-    "meta.title": "AQUVA | Voda u aluminijskoj limenci – stiže početkom 2027.",
+    "meta.title": "AQUVA | Voda u aluminijskoj limenci, stiže početkom 2027.",
     "meta.description": "AQUVA negazirana i gazirana voda u aluminijskoj limenci od 330 ml. Novi val svježine stiže početkom 2027.",
     "meta.ogLocale": "hr_HR",
 
@@ -243,7 +243,7 @@ window.AQUVA_I18N = {
   },
 
   en: {
-    "meta.title": "AQUVA | Water in an aluminium can – launching in early 2027",
+    "meta.title": "AQUVA | Water in an aluminium can, launching in early 2027",
     "meta.description": "AQUVA still and sparkling water in a 330 ml aluminium can. A new wave of freshness, launching in early 2027.",
     "meta.ogLocale": "en_GB",
 
@@ -481,7 +481,7 @@ window.AQUVA_I18N = {
   },
 
   it: {
-    "meta.title": "AQUVA | Acqua in lattina di alluminio – in arrivo all'inizio del 2027",
+    "meta.title": "AQUVA | Acqua in lattina di alluminio, in arrivo all'inizio del 2027",
     "meta.description": "Acqua AQUVA naturale e frizzante in una lattina di alluminio da 330 ml. Una nuova onda di freschezza, in arrivo all'inizio del 2027.",
     "meta.ogLocale": "it_IT",
 
@@ -719,8 +719,8 @@ window.AQUVA_I18N = {
   },
 
   de: {
-    "meta.title": "AQUVA | Wasser in der Aluminiumdose – Start Anfang 2027",
-    "meta.description": "AQUVA stilles und sprudelndes Wasser in der 330-ml-Aluminiumdose. Eine neue Welle der Frische – Start Anfang 2027.",
+    "meta.title": "AQUVA | Wasser in der Aluminiumdose, erhältlich ab Anfang 2027",
+    "meta.description": "AQUVA stilles und sprudelndes Wasser in der 330-ml-Aluminiumdose. Eine neue Welle der Frische, erhältlich ab Anfang 2027.",
     "meta.ogLocale": "de_DE",
 
     "a11y.skip": "Zum Inhalt springen",
@@ -745,7 +745,7 @@ window.AQUVA_I18N = {
     "hero.eyebrow": "Wasser in der Dose",
     "hero.title1": "Eine neue Welle",
     "hero.title1b": "",
-    "hero.title2": "der Frische.",
+    "hero.title2": "der Frische",
     "hero.sub": "Stilles und sprudelndes Wasser in der 330-ml-Dose.",
     "hero.cta": "Zum Sortiment",
     "hero.scroll": "Weiter",

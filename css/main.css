@@ -524,13 +524,22 @@ html.js.ready .hero [data-hero="6"][data-hero] { transition-delay: .9s; transfor
 .product__desc { margin-top: 14px; color: var(--ink-soft); font-weight: 300; max-width: 44ch; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
 .tags li { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
-/* Two product columns on a narrow (windowed) desktop: the card is only ~370-400px wide, too narrow for the
-   longest pill rows (HR "ALUMINIJSKA LIMENKA", DE "MIT KOHLENSÄURE" need ~410px), so they wrapped onto a second
-   row. Slightly tighter pills keep all three on one row; same style, colours and borders. */
-@media (min-width: 861px) and (max-width: 1023px) {
+/* Product pills: ALWAYS one row (owner, 2026-12-06). They used to wrap because .tags is flex-wrap:wrap with a
+   fixed size (12px, .14em tracking, 14px padding): the longest rows (HR "ALUMINIJSKA LIMENKA", DE "MIT KOHLENSÄURE")
+   need ~411px, more than the card in windowed/tablet/phone layouts. The row is now sized from the card itself
+   (container query): the original style where it fits, slightly tighter in mid-size cards, fluid in phone cards. */
+.product__info { container-type: inline-size; }
+.product__info .tags { flex-wrap: nowrap; max-width: 100%; }
+.product__info .tags li { flex: none; white-space: nowrap; }
+@container (max-width: 429.98px) {
   .product__info .tags { gap: 6px; }
   .product__info .tags li { padding: 7px 10px; font-size: 11.5px; letter-spacing: .1em; }
 }
+@container (max-width: 369.98px) {
+  .product__info .tags { gap: 5px; }
+  .product__info .tags li { padding: 6px .75em; font-size: clamp(9px, calc((100cqi - 14px) / 28.4), 11.5px); letter-spacing: .06em; }
+}
+@supports not (container-type: inline-size) { .product__info .tags { flex-wrap: wrap; } }
 
 @media (max-width: 860px) {
   .product-grid { grid-template-columns: 1fr; gap: 52px; }
