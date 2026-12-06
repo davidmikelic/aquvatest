@@ -82,10 +82,11 @@
       // Success only when the PHP endpoint itself confirms the record was saved. A static host
       // that answers 200 with the raw .php file (no PHP) is treated as "not open yet".
       return res.json().catch(function () { return null; }).then(function (j) {
-        if (!j || j.ok !== true || j.status !== "subscribed") { setMsg(form, "nl.unavailable", "info"); return; }
+        if (!j || j.ok !== true || (j.status !== "subscribed" && j.status !== "pending")) { setMsg(form, "nl.unavailable", "info"); return; }
         store.set(K_SUB, "1");               // only a UI hint so the popup is not shown again; the data lives on the server
         form.reset();
-        setMsg(form, CFG.doubleOptIn === false ? "nl.successDirect" : "nl.success", "ok");
+        // "pending" = double opt-in: the server emailed a confirmation link; "subscribed" = active right away
+        setMsg(form, j.status === "pending" ? "nl.success" : "nl.successDirect", "ok");
         if (popup.contains(form)) setTimeout(function () { closePopup(false); }, 2600);
       });
     }).catch(function () {
