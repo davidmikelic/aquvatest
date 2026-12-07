@@ -74,6 +74,10 @@ code, .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; fo
 .events li:last-child { border-bottom: 0; }
 .ev__type { font-weight: 600; text-transform: capitalize; }
 .ev__time { margin-left: auto; color: var(--ink-faint); font-size: 13px; white-space: nowrap; }
+.ev__type--plain { text-transform: none; }
+.consent__count { margin: -6px 0 4px; }
+.consents .consent__text { flex-basis: 100%; }
+.pager--consent { margin-top: 12px; }
 .list { padding-left: 20px; color: var(--ink-soft); }
 .list li { margin: 6px 0; }
 
@@ -134,6 +138,8 @@ q { color: var(--ink-soft); }
 .notice { border-radius: var(--r); padding: 18px 20px; margin: 0 0 18px; }
 .notice--warn { background: var(--warn-bg); color: #5C3D00; border: 1px solid #F1DDAE; }
 .notice h2 { margin-bottom: 6px; }
+.notice--config { background: var(--sky); color: var(--ink); border: 1px solid var(--sky-2); border-left: 6px solid var(--navy); }
+.notice__eyebrow { margin: 0 0 4px; font-size: 12px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-2); }
 
 /* auth */
 .is-auth { background: linear-gradient(180deg, #fff 0%, var(--sky) 100%); min-height: 100vh; }
