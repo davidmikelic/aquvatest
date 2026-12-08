@@ -21,12 +21,28 @@
     set: function (k, v, s) { try { (s ? sessionStorage : localStorage).setItem(k, v); } catch (e) {} }
   };
 
+  var MAIL_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3.8 7.3 12 13.2l8.2-5.9"/></svg>';
+
+  // Double opt-in must be obvious BEFORE signing up: the popup shows a short information box,
+  // the footer a one-line notice. Both sit right above the email field and are read with it.
+  function noticeHTML(id, compact) {
+    if (compact) {
+      return '<p class="nl-notice nl-notice--compact" id="nl-notice-' + id + '">' + MAIL_ICON + '<span data-i18n="nl.noticeCompact"></span></p>';
+    }
+    return '<div class="nl-notice" id="nl-notice-' + id + '" role="note">' +
+      '<span class="nl-notice__icon">' + MAIL_ICON + '</span>' +
+      '<div class="nl-notice__body"><p class="nl-notice__title" data-i18n="nl.noticeTitle"></p>' +
+      '<p class="nl-notice__text"><span data-i18n="nl.noticeText"></span> <strong data-i18n="nl.noticeStrong"></strong></p></div>' +
+    '</div>';
+  }
+
   // compact (footer): same fields, same consent wording and backend; the privacy note is just the link
   function formHTML(id, source, compact) {
     return '<form class="nl-form" novalidate data-nl-form data-source="' + source + '" data-i18n-attr="aria-label:nl.label">' +
+      noticeHTML(id, compact) +
       '<div class="nl-form__row">' +
         '<label class="sr-only" for="nl-email-' + id + '" data-i18n="nl.emailLabel"></label>' +
-        '<input class="nl-form__input" id="nl-email-' + id + '" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="nl-msg-' + id + '" data-i18n-attr="placeholder:nl.placeholder">' +
+        '<input class="nl-form__input" id="nl-email-' + id + '" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="nl-notice-' + id + ' nl-msg-' + id + '" data-i18n-attr="placeholder:nl.placeholder">' +
         '<button type="submit" class="btn btn--primary nl-form__btn"><span data-nl-label data-i18n="nl.button"></span></button>' +
       '</div>' +
       // Honeypot for bots: hidden from people and assistive tech, must stay empty
@@ -37,6 +53,60 @@
       '<p class="nl-form__msg" id="nl-msg-' + id + '" role="status" aria-live="polite"></p>' +
       '<p class="nl-form__note">' + (compact ? '' : '<span data-i18n="nl.privacy"></span> ') + '<button type="button" class="link-btn" data-privacy-open data-i18n="footer.privacy"></button></p>' +
     '</form>';
+  }
+
+  // Shown after a successful "pending" sign-up (double opt-in): the address is not active yet.
+  // The email is masked (a•••z@domain) so it can be recognised without being shown in full.
+  function maskEmail(v) {
+    var at = v.lastIndexOf("@");
+    if (at < 1) return "";
+    var u = v.slice(0, at);
+    return u.charAt(0) + "•••" + (u.length > 2 ? u.charAt(u.length - 1) : "") + v.slice(at);
+  }
+  function doneHTML(id, compact, withEmail) {
+    var tag = compact ? "p" : "h2";
+    return '<div class="nl-done' + (compact ? ' nl-done--compact' : '') + '" role="status" tabindex="-1" data-nl-done>' +
+      '<span class="nl-done__icon">' + MAIL_ICON + '</span>' +
+      '<' + tag + ' class="nl-done__title" id="nl-done-title-' + id + '" data-i18n="nl.doneTitle"></' + tag + '>' +
+      (withEmail ? '<p class="nl-done__email"><span class="sr-only" data-i18n="nl.emailLabel"></span> <span data-nl-masked></span></p>' : '') +
+      '<p class="nl-done__text" data-i18n="' + (compact ? 'nl.doneFooterText' : 'nl.doneText') + '"></p>' +
+      (compact ? '' : '<p class="nl-done__pending" data-i18n="nl.donePending"></p>') +
+      '<p class="nl-done__spam" data-i18n="' + (compact ? 'nl.doneFooterSpam' : 'nl.doneSpam') + '"></p>' +
+    '</div>';
+  }
+
+  // Popup: the confirmation stays up for exactly 15 s after it has fully appeared, then closes
+  // (no redirect). X / Esc / backdrop close it at once. One timer only, cleared on every close.
+  var DONE_MS = 15000, doneTimer = null;
+  function clearDoneTimer() { clearTimeout(doneTimer); doneTimer = null; popup.removeAttribute("data-nl-autoclose"); }
+  function showDone(form, value) {
+    var inPopup = popup.contains(form);
+    var box = document.createElement("div");
+    box.innerHTML = doneHTML(inPopup ? "popup" : "footer", !inPopup, inPopup);
+    var panel = box.firstChild, masked = $("[data-nl-masked]", panel);
+    if (masked) masked.textContent = maskEmail(value);         // text only, never HTML
+    A.translate(panel);
+    form.parentNode.replaceChild(panel, form);
+    if (inPopup) { popup.classList.add("is-done"); popup.setAttribute("aria-labelledby", "nl-done-title-popup"); }
+    try { panel.focus({ preventScroll: true }); } catch (e) { panel.focus(); }
+    if (!inPopup || !popup.open) return;                       // footer: stays until the visitor leaves
+    var started = false;
+    var start = function () {
+      if (started) return;
+      started = true;
+      panel.removeEventListener("animationend", onEnd);
+      if (!popup.open) return;                                 // closed meanwhile: nothing to count down
+      clearDoneTimer();
+      popup.setAttribute("data-nl-autoclose", String(Date.now() + DONE_MS));
+      doneTimer = setTimeout(function () { doneTimer = null; closePopup(); }, DONE_MS);
+    };
+    var onEnd = function (e) { if (e.target === panel) start(); };
+    // "Fully visible" = the panel's own entrance animation (.45 s) has finished, however late it ran
+    var anims = !A.reduceMotion && typeof panel.getAnimations === "function" ? panel.getAnimations() : [];
+    if (anims.length && anims[0].finished) { anims[0].finished.then(start, start); return; }
+    if (A.reduceMotion) { start(); return; }
+    panel.addEventListener("animationend", onEnd);             // older browsers: the animation's end event
+    setTimeout(start, 1500);                                   // ... or at the latest 1.5 s if it never runs
   }
 
   function setMsg(form, key, kind) {
@@ -84,9 +154,11 @@
       return res.json().catch(function () { return null; }).then(function (j) {
         if (!j || j.ok !== true || (j.status !== "subscribed" && j.status !== "pending")) { setMsg(form, "nl.unavailable", "info"); return; }
         store.set(K_SUB, "1");               // only a UI hint so the popup is not shown again; the data lives on the server
+        // "pending" = double opt-in: the server emailed a confirmation link, the sign-up is NOT active yet
+        if (j.status === "pending") { showDone(form, value); return; }
+        // "subscribed" = active right away (double opt-in switched off)
         form.reset();
-        // "pending" = double opt-in: the server emailed a confirmation link; "subscribed" = active right away
-        setMsg(form, j.status === "pending" ? "nl.success" : "nl.successDirect", "ok");
+        setMsg(form, "nl.successDirect", "ok");
         if (popup.contains(form)) setTimeout(function () { closePopup(false); }, 2600);
       });
     }).catch(function () {
@@ -129,6 +201,7 @@
   A.translate(popup);
 
   function closePopup() {
+    clearDoneTimer();
     if (!popup.open) return;
     var finish = function () { popup.classList.remove("is-closing"); if (typeof popup.close === "function") popup.close(); else popup.removeAttribute("open"); };
     if (A.reduceMotion) finish(); else { popup.classList.add("is-closing"); setTimeout(finish, 220); }
@@ -137,6 +210,7 @@
     if (e.target === popup || (e.target.closest && e.target.closest("[data-nl-close]"))) closePopup(true);
   });
   popup.addEventListener("cancel", function (e) { e.preventDefault(); closePopup(true); }); // Esc
+  popup.addEventListener("close", clearDoneTimer);                      // closed in any other way: no stray timer
 
   // Last time the popup was actually DISPLAYED (ms). Missing, non-numeric, zero/negative or
   // future values (clock changes, tampering) are ignored, so they can never block or spam.

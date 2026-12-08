@@ -1128,6 +1128,40 @@ html.drawer-open body { overflow: hidden; }
 @keyframes dialogOut { to { opacity: 0; transform: translateY(12px) scale(.98); } }
 @keyframes backdropOut { to { opacity: 0; } }
 
+/* Double opt-in: an information box before signing up (popup), a one-line notice (footer),
+   and the "one more step" confirmation that replaces the form after a pending sign-up. */
+.nl-notice { display: flex; gap: 12px; align-items: flex-start; margin: 0 0 14px; padding: 12px 14px; border: 1px solid rgba(11, 114, 224, .14); border-radius: 14px; background: var(--sky); text-align: left; }
+.nl-notice svg, .nl-done__icon svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nl-notice__icon { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--navy); color: var(--white); }
+.nl-notice__icon svg { width: 17px; height: 17px; }
+.nl-notice__body { min-width: 0; }
+.nl-notice__title, .dialog p.nl-notice__title { margin: 1px 0 3px; font-size: 11.5px; font-weight: 600; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+.nl-notice__text, .dialog p.nl-notice__text { margin: 0; font-size: 13.5px; line-height: 1.5; font-weight: 300; color: var(--ink-soft); }
+.nl-notice__text strong { font-weight: 500; color: var(--navy); }
+.nl-notice--compact { gap: 8px; align-items: center; margin: 0 0 10px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 1.45; font-weight: 300; color: var(--ink-soft); }
+.nl-notice--compact svg { flex: none; width: 16px; height: 16px; color: var(--blue-text); }
+.nl-done { text-align: center; outline: none; animation: nlDoneIn .45s var(--ease) both; }
+@keyframes nlDoneIn { from { opacity: 0; transform: translateY(8px); } }
+.nl-done__icon { width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--navy); box-shadow: inset 0 0 0 1px rgba(11, 114, 224, .16); }
+.nl-done__icon svg { width: 26px; height: 26px; }
+.dialog h2.nl-done__title { margin: 0 0 12px; font-size: clamp(26px, 3vw, 32px); line-height: 1.2; }
+.dialog p.nl-done__email { display: inline-block; max-width: 100%; margin: 0 0 14px; padding: 5px 14px; border-radius: 16px; background: var(--sky); font-size: 14px; font-weight: 500; line-height: 1.45; color: var(--navy); overflow-wrap: anywhere; }
+.dialog p.nl-done__text { max-width: 40ch; margin: 0 auto; font-size: 15.5px; line-height: 1.55; }
+.dialog p.nl-done__pending { margin: 16px 0 0; padding: 12px 16px; border: 1px solid rgba(11, 114, 224, .14); border-radius: 14px; background: var(--sky); font-size: 14px; line-height: 1.5; font-weight: 500; color: var(--navy); }
+.dialog p.nl-done__spam { margin: 12px 0 0; font-size: 13px; line-height: 1.5; }
+.nl-done__text, .nl-done__pending, .nl-done__spam { text-wrap: balance; }      /* no lone words or split "e-mail" */
+.nl-pop.is-done .nl-pop__mark, .nl-pop.is-done .nl-pop__title, .nl-pop.is-done .nl-pop__text { display: none; }
+.nl-pop .dialog__close { z-index: 2; }                                       /* always above the confirmation panel */
+.nl-done--compact { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; padding: 14px 16px; border: 1px solid rgba(10, 42, 107, .12); border-radius: 16px; background: var(--white); text-align: left; }
+.nl-done--compact .nl-done__icon { grid-row: span 3; align-self: start; width: 34px; height: 34px; margin: 0; background: var(--navy); color: var(--white); box-shadow: none; }
+.nl-done--compact .nl-done__icon svg { width: 18px; height: 18px; }
+.nl-done--compact .nl-done__title { margin: 5px 0 4px; font-size: 15px; font-weight: 500; line-height: 1.35; color: var(--navy); }
+.nl-done--compact .nl-done__text { font-size: 13px; line-height: 1.5; font-weight: 300; color: var(--ink-soft); }
+.nl-done--compact .nl-done__spam { margin-top: 6px; font-size: 12.5px; line-height: 1.45; font-weight: 300; color: var(--ink-soft); }
+@media (max-width: 760px) {
+  .footer-nl .nl-notice--compact { justify-content: center; }
+}
+
 /* =========================================================================
    BACK TO TOP
    ========================================================================= */
