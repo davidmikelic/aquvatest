@@ -96,7 +96,7 @@ window.AQUVA_I18N = {
     "footer.instagram": "AQUVA na Instagramu: @aquva.hr (otvara se u novoj kartici)",
 
     "privacy.title": "Vaša privatnost",
-    "privacy.p1": "Ova stranica ne koristi analitiku ni marketinško praćenje. U Vašem pregledniku spremamo samo ono što je potrebno za rad stranice: odabrani jezik, sadržaj košarice i Vaše postavke kolačića.",
+    "privacy.p1": "Marketinško praćenje ne koristimo. U Vašem pregledniku spremamo ono što je potrebno za rad stranice: odabrani jezik, sadržaj košarice i Vaše postavke kolačića. Samo ako u postavkama kolačića dopustite analitiku, na vlastitom poslužitelju (bez Google Analyticsa i drugih trećih strana) bilježimo koje stranice otvarate, s koje stranice ste došli (samo domenu) i oznake kampanje (UTM), jezik, vrstu uređaja, preglednika i operativnog sustava, državu ako je naš poslužitelj dostavi, vrijeme na stranici te radnje poput prijave na newsletter. Za to u pregledniku spremamo nasumičnu oznaku koja se mijenja svaki mjesec i oznaku sesije. IP adresu, ime ni e-mail adresu za to ne koristimo. Ti se podaci brišu nakon 24 mjeseca, a privolu možete povući u bilo kojem trenutku u postavkama kolačića.",
     "privacy.p2": "Stranicu isporučuje naš pružatelj web hostinga, koji pri tome može obrađivati tehničke podatke poput IP adrese. Kako bismo Vam pri prvom posjetu prikazali odgovarajući jezik, koristimo jezik Vašeg preglednika i, ako je dostupna, samo državu iz koje dolazite. IP adresu ne spremamo.",
     "privacy.p3": "Ako se prijavite na newsletter, na našem poslužitelju spremamo Vašu e-mail adresu, vrijeme prijave, jezik i tekst privole koju ste potvrdili, isključivo za slanje AQUVA novosti. Odjaviti se možete u bilo kojem trenutku putem poveznice u svakom e-mailu ili pišući na info@aquva.hr. Ako nam pišete, Vašu poruku koristimo samo za odgovor.",
 
@@ -133,7 +133,7 @@ window.AQUVA_I18N = {
     "prefs.alwaysOn": "Uvijek uključeno",
     "prefs.marketingText": "Omogućuju prikaz relevantnih AQUVA sadržaja i oglasa na drugim stranicama. Trenutačno ne koristimo nijedan marketinški alat.",
     "prefs.marketing": "Marketing",
-    "prefs.analyticsText": "Pomažu nam razumjeti kako se stranica koristi kako bismo je mogli poboljšati. Trenutačno ne koristimo nijedan analitički alat.",
+    "prefs.analyticsText": "Pomažu nam razumjeti kako se stranica koristi. Statistiku bilježimo na vlastitom poslužitelju, bez trećih strana i bez Vaše IP adrese, a brišemo je nakon 24 mjeseca.",
     "prefs.analytics": "Analitika",
     "prefs.necessaryText": "Pamte Vaš odabir jezika, sadržaj košarice i ove postavke.",
     "prefs.necessary": "Nužni",
@@ -344,7 +344,7 @@ window.AQUVA_I18N = {
     "footer.instagram": "AQUVA on Instagram: @aquva.hr (opens in a new tab)",
 
     "privacy.title": "Your privacy",
-    "privacy.p1": "This website uses no analytics or marketing tracking. In your browser we only store what the site needs to work: your language, your cart and your cookie settings.",
+    "privacy.p1": "We use no marketing tracking. In your browser we store what the site needs to work: your language, your cart and your cookie settings. Only if you allow Analytics in the cookie settings do we record, on our own server (no Google Analytics or other third parties), which pages you open, the website you came from (domain only) and campaign (UTM) tags, your language, the type of device, browser and operating system, your country if our server provides it, time on page and actions such as a newsletter sign-up. For this we keep a random identifier that changes every month and a session identifier in your browser. We do not use your IP address, name or email address for this. These data are deleted after 24 months, and you can withdraw your consent at any time in the cookie settings.",
     "privacy.p2": "The site is delivered by our web hosting provider, which may process technical data such as your IP address to do so. To show you the right language on your first visit, we use your browser language and, where available, only the country you are visiting from. We do not store your IP address.",
     "privacy.p3": "If you sign up to the newsletter, we store your email address, the time of sign-up, your language and the consent wording you confirmed on our own server, solely to send you AQUVA news. You can unsubscribe at any time via the link in every email or by writing to info@aquva.hr. If you email us, we use your message only to reply.",
 
@@ -381,7 +381,7 @@ window.AQUVA_I18N = {
     "prefs.alwaysOn": "Always on",
     "prefs.marketingText": "Allow relevant AQUVA content and ads on other websites. We currently use no marketing tools.",
     "prefs.marketing": "Marketing",
-    "prefs.analyticsText": "Help us understand how the site is used so we can improve it. We currently use no analytics tools.",
+    "prefs.analyticsText": "Help us understand how the site is used. We record these statistics on our own server, without third parties and without your IP address, and delete them after 24 months.",
     "prefs.analytics": "Analytics",
     "prefs.necessaryText": "Remember your language, your cart and these settings.",
     "prefs.necessary": "Necessary",
@@ -592,7 +592,7 @@ window.AQUVA_I18N = {
     "footer.instagram": "AQUVA su Instagram: @aquva.hr (si apre in una nuova scheda)",
 
     "privacy.title": "La Sua privacy",
-    "privacy.p1": "Questo sito non utilizza strumenti di analisi né di tracciamento pubblicitario. Nel Suo browser salviamo solo ciò che serve al funzionamento del sito: la lingua, il carrello e le impostazioni dei cookie.",
+    "privacy.p1": "Non utilizziamo tracciamento pubblicitario. Nel Suo browser salviamo ciò che serve al funzionamento del sito: la lingua, il carrello e le impostazioni dei cookie. Solo se nelle impostazioni dei cookie consente l'analisi, registriamo sul nostro server (senza Google Analytics né altri terzi) quali pagine apre, il sito da cui proviene (solo il dominio) e i parametri di campagna (UTM), la lingua, il tipo di dispositivo, browser e sistema operativo, il paese se il nostro server lo fornisce, il tempo sulla pagina e azioni come l'iscrizione alla newsletter. A tale scopo salviamo nel Suo browser un identificativo casuale che cambia ogni mese e un identificativo di sessione. Non utilizziamo per questo il Suo indirizzo IP, il nome o l'indirizzo email. Questi dati vengono cancellati dopo 24 mesi e può revocare il consenso in qualsiasi momento nelle impostazioni dei cookie.",
     "privacy.p2": "Il sito è distribuito dal nostro fornitore di hosting, che può trattare dati tecnici come l'indirizzo IP. Per mostrarLe la lingua giusta alla prima visita usiamo la lingua del browser e, se disponibile, solo il paese da cui si collega. Non salviamo il Suo indirizzo IP.",
     "privacy.p3": "Se si iscrive alla newsletter, salviamo sul nostro server il Suo indirizzo email, l'ora dell'iscrizione, la lingua e il testo del consenso che ha confermato, solo per inviarLe le novità AQUVA. Può annullare l'iscrizione in qualsiasi momento tramite il link in ogni email o scrivendo a info@aquva.hr. Se ci scrive, usiamo il Suo messaggio solo per risponderLe.",
 
@@ -629,7 +629,7 @@ window.AQUVA_I18N = {
     "prefs.alwaysOn": "Sempre attivi",
     "prefs.marketingText": "Consentono di mostrare contenuti e annunci AQUVA pertinenti su altri siti. Al momento non utilizziamo strumenti di marketing.",
     "prefs.marketing": "Marketing",
-    "prefs.analyticsText": "Ci aiutano a capire come viene usato il sito per migliorarlo. Al momento non utilizziamo strumenti di analisi.",
+    "prefs.analyticsText": "Ci aiutano a capire come viene usato il sito. Registriamo queste statistiche sul nostro server, senza terzi e senza il Suo indirizzo IP, e le cancelliamo dopo 24 mesi.",
     "prefs.analytics": "Analisi",
     "prefs.necessaryText": "Ricordano la lingua, il carrello e queste impostazioni.",
     "prefs.necessary": "Necessari",
@@ -840,7 +840,7 @@ window.AQUVA_I18N = {
     "footer.instagram": "AQUVA auf Instagram: @aquva.hr (öffnet in neuem Tab)",
 
     "privacy.title": "Ihre Privatsphäre",
-    "privacy.p1": "Diese Website verwendet weder Analyse- noch Marketing-Tracking. In Ihrem Browser speichern wir nur, was für den Betrieb nötig ist: Ihre Sprache, Ihren Warenkorb und Ihre Cookie-Einstellungen.",
+    "privacy.p1": "Wir verwenden kein Marketing-Tracking. In Ihrem Browser speichern wir, was für den Betrieb nötig ist: Ihre Sprache, Ihren Warenkorb und Ihre Cookie-Einstellungen. Nur wenn Sie in den Cookie-Einstellungen Analysen erlauben, erfassen wir auf unserem eigenen Server (ohne Google Analytics oder andere Dritte), welche Seiten Sie öffnen, von welcher Website Sie kommen (nur die Domain) und Kampagnen-Kennzeichnungen (UTM), Ihre Sprache, die Art von Gerät, Browser und Betriebssystem, Ihr Land, falls unser Server es liefert, die Verweildauer sowie Aktionen wie eine Newsletter-Anmeldung. Dazu speichern wir in Ihrem Browser eine zufällige Kennung, die sich jeden Monat ändert, und eine Sitzungskennung. Ihre IP-Adresse, Ihren Namen oder Ihre E-Mail-Adresse verwenden wir dafür nicht. Diese Daten werden nach 24 Monaten gelöscht, und Sie können Ihre Einwilligung jederzeit in den Cookie-Einstellungen widerrufen.",
     "privacy.p2": "Die Website wird von unserem Hosting-Anbieter ausgeliefert, der dabei technische Daten wie Ihre IP-Adresse verarbeiten kann. Um Ihnen beim ersten Besuch die passende Sprache anzuzeigen, nutzen wir Ihre Browsersprache und, falls verfügbar, nur das Land, aus dem Sie uns besuchen. Ihre IP-Adresse speichern wir nicht.",
     "privacy.p3": "Wenn Sie den Newsletter abonnieren, speichern wir Ihre E-Mail-Adresse, den Anmeldezeitpunkt, Ihre Sprache und den Wortlaut Ihrer Einwilligung auf unserem eigenen Server, ausschließlich für AQUVA Neuigkeiten. Sie können sich jederzeit über den Link in jeder E-Mail oder per Nachricht an info@aquva.hr abmelden. Wenn Sie uns schreiben, verwenden wir Ihre Nachricht nur für die Antwort.",
 
@@ -877,7 +877,7 @@ window.AQUVA_I18N = {
     "prefs.alwaysOn": "Immer aktiv",
     "prefs.marketingText": "Ermöglichen passende AQUVA Inhalte und Anzeigen auf anderen Websites. Derzeit setzen wir keine Marketing-Tools ein.",
     "prefs.marketing": "Marketing",
-    "prefs.analyticsText": "Helfen uns zu verstehen, wie die Website genutzt wird, damit wir sie verbessern können. Derzeit setzen wir keine Analyse-Tools ein.",
+    "prefs.analyticsText": "Helfen uns zu verstehen, wie die Website genutzt wird. Wir erfassen diese Statistik auf unserem eigenen Server, ohne Dritte und ohne Ihre IP-Adresse, und löschen sie nach 24 Monaten.",
     "prefs.analytics": "Analyse",
     "prefs.necessaryText": "Speichern Ihre Sprache, Ihren Warenkorb und diese Einstellungen.",
     "prefs.necessary": "Notwendig",

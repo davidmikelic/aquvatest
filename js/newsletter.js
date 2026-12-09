@@ -14,6 +14,7 @@
   var COOLDOWN = (CFG.popupCooldownHours || 24) * 36e5;
   var K_SUB = "aquva-nl";                 // UI hint only (set after the server confirmed a sign-up)
   var K_SHOWN_AT = "aquva-nl-shown-at";   // localStorage: when the popup was last displayed
+  var K_DOI = "aquva-nl-doi";            // sessionStorage: server says double opt-in is active ("1") or not ("0")
   var EMAIL_RX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var store = {
@@ -25,11 +26,15 @@
 
   // Double opt-in must be obvious BEFORE signing up: the popup shows a short information box,
   // the footer a one-line notice. Both sit right above the email field and are read with it.
+  // They are shown only when the server confirms that double opt-in is active (public health check
+  // ?health=1, double_opt_in_effective), so the site never promises a confirmation email that is not sent.
+  // GitHub test site (no endpoint, nothing can be signed up): shown as a design preview.
+  var doiNotice = ENDPOINT ? null : true;   // null = not known yet (hidden)
   function noticeHTML(id, compact) {
     if (compact) {
-      return '<p class="nl-notice nl-notice--compact" id="nl-notice-' + id + '">' + MAIL_ICON + '<span data-i18n="nl.noticeCompact"></span></p>';
+      return '<p class="nl-notice nl-notice--compact" id="nl-notice-' + id + '" hidden>' + MAIL_ICON + '<span data-i18n="nl.noticeCompact"></span></p>';
     }
-    return '<div class="nl-notice" id="nl-notice-' + id + '" role="note">' +
+    return '<div class="nl-notice" id="nl-notice-' + id + '" role="note" hidden>' +
       '<span class="nl-notice__icon">' + MAIL_ICON + '</span>' +
       '<div class="nl-notice__body"><p class="nl-notice__title" data-i18n="nl.noticeTitle"></p>' +
       '<p class="nl-notice__text"><span data-i18n="nl.noticeText"></span> <strong data-i18n="nl.noticeStrong"></strong></p></div>' +
@@ -42,7 +47,7 @@
       noticeHTML(id, compact) +
       '<div class="nl-form__row">' +
         '<label class="sr-only" for="nl-email-' + id + '" data-i18n="nl.emailLabel"></label>' +
-        '<input class="nl-form__input" id="nl-email-' + id + '" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="nl-notice-' + id + ' nl-msg-' + id + '" data-i18n-attr="placeholder:nl.placeholder">' +
+        '<input class="nl-form__input" id="nl-email-' + id + '" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="nl-msg-' + id + '" data-i18n-attr="placeholder:nl.placeholder">' +
         '<button type="submit" class="btn btn--primary nl-form__btn"><span data-nl-label data-i18n="nl.button"></span></button>' +
       '</div>' +
       // Honeypot for bots: hidden from people and assistive tech, must stay empty
@@ -109,6 +114,34 @@
     setTimeout(start, 1500);                                   // ... or at the latest 1.5 s if it never runs
   }
 
+  // Show or hide every notice on the page; a hidden notice is also removed from the field's description.
+  function applyNotice() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-nl-form]"), function (f) {
+      var n = $(".nl-notice", f), input = f.elements.email;
+      if (!n || !input) return;
+      n.hidden = doiNotice !== true;
+      input.setAttribute("aria-describedby", (doiNotice === true ? n.id + " " : "") + "nl-msg-" + input.id.replace("nl-email-", ""));
+    });
+  }
+  function loadDoiState() {
+    if (!ENDPOINT) { applyNotice(); return; }
+    var cached = store.get(K_DOI, true);
+    if (cached === "1" || cached === "0") { doiNotice = cached === "1"; applyNotice(); return; }
+    fetch(ENDPOINT + (ENDPOINT.indexOf("?") < 0 ? "?" : "&") + "health=1", { credentials: "same-origin", cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || typeof j.double_opt_in_effective !== "boolean") return;   // unknown: stay hidden
+        doiNotice = j.double_opt_in_effective;
+        store.set(K_DOI, doiNotice ? "1" : "0", true);
+        applyNotice();
+      })
+      .catch(function () {});
+  }
+  // Conversions for AQUVA Analytics (js/analytics.js decides whether anything is sent: consent only)
+  function track(name, label) {
+    try { document.dispatchEvent(new CustomEvent("aquva:track", { detail: { name: name, label: label } })); } catch (e) {}
+  }
+
   function setMsg(form, key, kind) {
     var m = $(".nl-form__msg", form);
     m.className = "nl-form__msg" + (kind ? " is-" + kind : "");
@@ -131,6 +164,8 @@
       return;
     }
 
+    var source = form.getAttribute("data-source");
+    track("nl_submit", source);
     var btn = $(".nl-form__btn", form), label = $("[data-nl-label]", form);
     btn.disabled = true; label.setAttribute("data-i18n", "nl.sending"); label.textContent = A.t("nl.sending");
     setMsg(form, null);
@@ -155,7 +190,8 @@
         if (!j || j.ok !== true || (j.status !== "subscribed" && j.status !== "pending")) { setMsg(form, "nl.unavailable", "info"); return; }
         store.set(K_SUB, "1");               // only a UI hint so the popup is not shown again; the data lives on the server
         // "pending" = double opt-in: the server emailed a confirmation link, the sign-up is NOT active yet
-        if (j.status === "pending") { showDone(form, value); return; }
+        if (j.status === "pending") { track("nl_pending", source); showDone(form, value); return; }
+        track("nl_subscribed", source);
         // "subscribed" = active right away (double opt-in switched off)
         form.reset();
         setMsg(form, "nl.successDirect", "ok");
@@ -199,6 +235,7 @@
     '</div>';
   document.body.appendChild(popup);
   A.translate(popup);
+  loadDoiState();
 
   function closePopup() {
     clearDoneTimer();

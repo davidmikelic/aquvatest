@@ -9,6 +9,7 @@
      <script type="text/plain" data-consent="analytics" data-src="https://..."></script>
    (or with inline code instead of data-src). They are only activated after the
    visitor consents to that category. None are configured at the moment.
+   AQUVA Analytics (js/analytics.js, first-party) reads AQUVA_CONSENT itself and needs analytics + d >= 2.
    ========================================================================= */
 (function () {
   "use strict";
@@ -36,7 +37,9 @@
 
   function write(analytics, marketing) {
     var prev = state;
-    state = { v: VERSION, ts: Date.now(), necessary: true, analytics: !!analytics, marketing: !!marketing };
+    // d = disclosure version: 2 = given while the cookie settings describe AQUVA Analytics (js/analytics.js only
+    // collects with d >= 2, so a consent given before that description existed never enables statistics)
+    state = { v: VERSION, ts: Date.now(), necessary: true, analytics: !!analytics, marketing: !!marketing, d: 2 };
     try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
     hideBanner();
     activate();

@@ -1138,6 +1138,7 @@ html.drawer-open body { overflow: hidden; }
 .nl-notice__title, .dialog p.nl-notice__title { margin: 1px 0 3px; font-size: 11.5px; font-weight: 600; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
 .nl-notice__text, .dialog p.nl-notice__text { margin: 0; font-size: 13.5px; line-height: 1.5; font-weight: 300; color: var(--ink-soft); }
 .nl-notice__text strong { font-weight: 500; color: var(--navy); }
+.nl-notice[hidden] { display: none; }                         /* shown only when the server confirms double opt-in */
 .nl-notice--compact { gap: 8px; align-items: center; margin: 0 0 10px; padding: 0; border: 0; border-radius: 0; background: none; font-size: 12.5px; line-height: 1.45; font-weight: 300; color: var(--ink-soft); }
 .nl-notice--compact svg { flex: none; width: 16px; height: 16px; color: var(--blue-text); }
 .nl-done { text-align: center; outline: none; animation: nlDoneIn .45s var(--ease) both; }
