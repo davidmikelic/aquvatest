@@ -92,12 +92,14 @@ window.AQUVA_I18N = {
     "moment.tagline": "Voda u novom izdanju.",
     "footer.rights": "Sva prava pridržana.",
     "footer.privacy": "Privatnost",
+    "footer.impressum": "Impressum",
+    "privacy.full": "Cijela politika privatnosti",
     "footer.top": "Natrag na vrh",
     "footer.instagram": "AQUVA na Instagramu: @aquva.hr (otvara se u novoj kartici)",
 
     "privacy.title": "Vaša privatnost",
     "privacy.p1": "Marketinško praćenje ne koristimo. U Vašem pregledniku spremamo ono što je potrebno za rad stranice: odabrani jezik, sadržaj košarice i Vaše postavke kolačića. Samo ako u postavkama kolačića dopustite analitiku, na vlastitom poslužitelju (bez Google Analyticsa i drugih trećih strana) bilježimo koje stranice otvarate, s koje stranice ste došli (samo domenu) i oznake kampanje (UTM), jezik, vrstu uređaja, preglednika i operativnog sustava, državu ako je naš poslužitelj dostavi, vrijeme na stranici te radnje poput prijave na newsletter. Za to u pregledniku spremamo nasumičnu oznaku koja se mijenja svaki mjesec i oznaku sesije. IP adresu, ime ni e-mail adresu za to ne koristimo. Ti se podaci brišu nakon 24 mjeseca, a privolu možete povući u bilo kojem trenutku u postavkama kolačića.",
-    "privacy.p2": "Stranicu isporučuje naš pružatelj web hostinga, koji pri tome može obrađivati tehničke podatke poput IP adrese. Kako bismo Vam pri prvom posjetu prikazali odgovarajući jezik, koristimo jezik Vašeg preglednika i, ako je dostupna, samo državu iz koje dolazite. IP adresu ne spremamo.",
+    "privacy.p2": "Stranicu isporučuje naš pružatelj web hostinga, koji pri tome može obrađivati tehničke podatke poput IP adrese. Jezik stranice odabiremo prema jeziku Vašeg preglednika ili Vašem odabiru, bez korištenja Vaše lokacije. IP adresu ne spremamo.",
     "privacy.p3": "Ako se prijavite na newsletter, na našem poslužitelju spremamo Vašu e-mail adresu, vrijeme prijave, jezik i tekst privole koju ste potvrdili, isključivo za slanje AQUVA novosti. Odjaviti se možete u bilo kojem trenutku putem poveznice u svakom e-mailu ili pišući na info@aquva.hr. Ako nam pišete, Vašu poruku koristimo samo za odgovor.",
 
     /* ---------- Shop ---------- */
@@ -340,12 +342,14 @@ window.AQUVA_I18N = {
     "moment.tagline": "Water, reimagined.",
     "footer.rights": "All rights reserved.",
     "footer.privacy": "Privacy",
+    "footer.impressum": "Legal notice",
+    "privacy.full": "Full privacy policy",
     "footer.top": "Back to top",
     "footer.instagram": "AQUVA on Instagram: @aquva.hr (opens in a new tab)",
 
     "privacy.title": "Your privacy",
     "privacy.p1": "We use no marketing tracking. In your browser we store what the site needs to work: your language, your cart and your cookie settings. Only if you allow Analytics in the cookie settings do we record, on our own server (no Google Analytics or other third parties), which pages you open, the website you came from (domain only) and campaign (UTM) tags, your language, the type of device, browser and operating system, your country if our server provides it, time on page and actions such as a newsletter sign-up. For this we keep a random identifier that changes every month and a session identifier in your browser. We do not use your IP address, name or email address for this. These data are deleted after 24 months, and you can withdraw your consent at any time in the cookie settings.",
-    "privacy.p2": "The site is delivered by our web hosting provider, which may process technical data such as your IP address to do so. To show you the right language on your first visit, we use your browser language and, where available, only the country you are visiting from. We do not store your IP address.",
+    "privacy.p2": "The site is delivered by our web hosting provider, which may process technical data such as your IP address to do so. We choose the site language from your browser language or your own choice, without using your location. We do not store your IP address.",
     "privacy.p3": "If you sign up to the newsletter, we store your email address, the time of sign-up, your language and the consent wording you confirmed on our own server, solely to send you AQUVA news. You can unsubscribe at any time via the link in every email or by writing to info@aquva.hr. If you email us, we use your message only to reply.",
 
     /* ---------- Shop ---------- */
@@ -588,12 +592,14 @@ window.AQUVA_I18N = {
     "moment.tagline": "L'acqua in una nuova veste.",
     "footer.rights": "Tutti i diritti riservati.",
     "footer.privacy": "Privacy",
+    "footer.impressum": "Note legali",
+    "privacy.full": "Informativa sulla privacy completa",
     "footer.top": "Torna su",
     "footer.instagram": "AQUVA su Instagram: @aquva.hr (si apre in una nuova scheda)",
 
     "privacy.title": "La Sua privacy",
     "privacy.p1": "Non utilizziamo tracciamento pubblicitario. Nel Suo browser salviamo ciò che serve al funzionamento del sito: la lingua, il carrello e le impostazioni dei cookie. Solo se nelle impostazioni dei cookie consente l'analisi, registriamo sul nostro server (senza Google Analytics né altri terzi) quali pagine apre, il sito da cui proviene (solo il dominio) e i parametri di campagna (UTM), la lingua, il tipo di dispositivo, browser e sistema operativo, il paese se il nostro server lo fornisce, il tempo sulla pagina e azioni come l'iscrizione alla newsletter. A tale scopo salviamo nel Suo browser un identificativo casuale che cambia ogni mese e un identificativo di sessione. Non utilizziamo per questo il Suo indirizzo IP, il nome o l'indirizzo email. Questi dati vengono cancellati dopo 24 mesi e può revocare il consenso in qualsiasi momento nelle impostazioni dei cookie.",
-    "privacy.p2": "Il sito è distribuito dal nostro fornitore di hosting, che può trattare dati tecnici come l'indirizzo IP. Per mostrarLe la lingua giusta alla prima visita usiamo la lingua del browser e, se disponibile, solo il paese da cui si collega. Non salviamo il Suo indirizzo IP.",
+    "privacy.p2": "Il sito è distribuito dal nostro fornitore di hosting, che può trattare dati tecnici come l'indirizzo IP. Scegliamo la lingua del sito in base alla lingua del browser o alla Sua scelta, senza usare la Sua posizione. Non salviamo il Suo indirizzo IP.",
     "privacy.p3": "Se si iscrive alla newsletter, salviamo sul nostro server il Suo indirizzo email, l'ora dell'iscrizione, la lingua e il testo del consenso che ha confermato, solo per inviarLe le novità AQUVA. Può annullare l'iscrizione in qualsiasi momento tramite il link in ogni email o scrivendo a info@aquva.hr. Se ci scrive, usiamo il Suo messaggio solo per risponderLe.",
 
     /* ---------- Shop ---------- */
@@ -836,12 +842,14 @@ window.AQUVA_I18N = {
     "moment.tagline": "Wasser in neuer Form.",
     "footer.rights": "Alle Rechte vorbehalten.",
     "footer.privacy": "Datenschutz",
+    "footer.impressum": "Impressum",
+    "privacy.full": "Vollständige Datenschutzerklärung",
     "footer.top": "Nach oben",
     "footer.instagram": "AQUVA auf Instagram: @aquva.hr (öffnet in neuem Tab)",
 
     "privacy.title": "Ihre Privatsphäre",
     "privacy.p1": "Wir verwenden kein Marketing-Tracking. In Ihrem Browser speichern wir, was für den Betrieb nötig ist: Ihre Sprache, Ihren Warenkorb und Ihre Cookie-Einstellungen. Nur wenn Sie in den Cookie-Einstellungen Analysen erlauben, erfassen wir auf unserem eigenen Server (ohne Google Analytics oder andere Dritte), welche Seiten Sie öffnen, von welcher Website Sie kommen (nur die Domain) und Kampagnen-Kennzeichnungen (UTM), Ihre Sprache, die Art von Gerät, Browser und Betriebssystem, Ihr Land, falls unser Server es liefert, die Verweildauer sowie Aktionen wie eine Newsletter-Anmeldung. Dazu speichern wir in Ihrem Browser eine zufällige Kennung, die sich jeden Monat ändert, und eine Sitzungskennung. Ihre IP-Adresse, Ihren Namen oder Ihre E-Mail-Adresse verwenden wir dafür nicht. Diese Daten werden nach 24 Monaten gelöscht, und Sie können Ihre Einwilligung jederzeit in den Cookie-Einstellungen widerrufen.",
-    "privacy.p2": "Die Website wird von unserem Hosting-Anbieter ausgeliefert, der dabei technische Daten wie Ihre IP-Adresse verarbeiten kann. Um Ihnen beim ersten Besuch die passende Sprache anzuzeigen, nutzen wir Ihre Browsersprache und, falls verfügbar, nur das Land, aus dem Sie uns besuchen. Ihre IP-Adresse speichern wir nicht.",
+    "privacy.p2": "Die Website wird von unserem Hosting-Anbieter ausgeliefert, der dabei technische Daten wie Ihre IP-Adresse verarbeiten kann. Die Sprache der Website wählen wir nach Ihrer Browsersprache oder Ihrer eigenen Auswahl, ohne Ihren Standort zu verwenden. Ihre IP-Adresse speichern wir nicht.",
     "privacy.p3": "Wenn Sie den Newsletter abonnieren, speichern wir Ihre E-Mail-Adresse, den Anmeldezeitpunkt, Ihre Sprache und den Wortlaut Ihrer Einwilligung auf unserem eigenen Server, ausschließlich für AQUVA Neuigkeiten. Sie können sich jederzeit über den Link in jeder E-Mail oder per Nachricht an info@aquva.hr abmelden. Wenn Sie uns schreiben, verwenden wir Ihre Nachricht nur für die Antwort.",
 
     /* ---------- Shop ---------- */

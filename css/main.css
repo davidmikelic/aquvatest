@@ -766,6 +766,62 @@ html:not(.js) .philosophy__text .w { color: var(--navy); }
 .dialog__close { position: absolute; right: 18px; top: 18px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; transition: background-color .3s var(--ease); }
 .dialog__close:hover { background: var(--sky); }
 .dialog__close svg { width: 20px; height: 20px; fill: none; stroke: var(--navy); stroke-width: 1.6; stroke-linecap: round; }
+.dialog p.dialog__more { margin-top: 22px; }
+.dialog__more a { color: var(--blue-text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.dialog__more a:hover { color: var(--navy); }
+
+/* =========================================================================
+   LEGAL PAGES (/impressum/, /privatnost/): one reading column in the site's type scale
+   ========================================================================= */
+.legal { padding: calc(var(--header-h) + clamp(40px, 6vw, 88px)) 0 var(--section-y); }
+.legal__inner { width: min(820px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.legal__title { margin: 18px 0 0; font-size: clamp(40px, 5.4vw, 76px); font-weight: 400; line-height: 1.06; letter-spacing: -.025em; }
+.legal__updated { margin-top: 14px; font-size: 13.5px; color: var(--ink-soft); }
+.legal__lead { margin-top: clamp(22px, 3vw, 32px); font-size: clamp(17px, 1.35vw, 20px); font-weight: 300; color: var(--ink-soft); }
+.legal__toc { margin-top: clamp(32px, 4vw, 48px); padding: clamp(20px, 3vw, 28px) clamp(22px, 3vw, 32px); border-radius: var(--radius); background: var(--sky); }
+.legal__toc-title { font-size: 12.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--blue-text); }
+.legal__toc ol { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px 32px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.legal__toc a { color: var(--ink); font-size: 15px; transition: color .3s var(--ease); }
+.legal__toc a:hover { color: var(--blue-text); }
+.legal__section { margin-top: clamp(40px, 5vw, 64px); scroll-margin-top: calc(var(--header-h) + 24px); }
+.legal h2 { margin: 0 0 16px; font-size: clamp(24px, 2.4vw, 32px); font-weight: 400; line-height: 1.2; letter-spacing: -.015em; }
+.legal h3 { margin: 28px 0 10px; font-size: clamp(18px, 1.5vw, 21px); font-weight: 500; }
+.legal__body p, .legal__body li { color: var(--ink-soft); font-weight: 300; }
+.legal__body p + p, .legal__body p + ul, .legal__body ul + p, .legal__body p + .legal__todo, .legal__body .legal__todo + p { margin-top: 14px; }
+.legal__body ul { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.legal__body li::marker { color: var(--blue); }
+.legal__body a { color: var(--blue-text); text-decoration: underline; text-underline-offset: 3px; }
+.legal__body a:hover { color: var(--navy); }
+.legal__body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; color: var(--navy); overflow-wrap: anywhere; }
+.legal__body .link-btn { color: var(--blue-text); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; }
+.legal__body .link-btn:hover { color: var(--navy); }
+/* Data the owner still has to supply: impossible to overlook, never mistaken for real content */
+.legal__todo { display: block; padding: 10px 14px; border: 1px dashed #B26A00; border-radius: 12px; background: #FFF6E5; color: #6B3E00 !important; font-weight: 400 !important; font-size: 15px; }
+dd.legal__todo { margin: 0; }
+.legal__dl { margin: 0; border-top: 1px solid var(--line); }
+.legal__row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 6px 32px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.legal__row dt { font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--blue-text); padding-top: 3px; }
+.legal__row dd { margin: 0; color: var(--ink); font-weight: 400; }
+.legal__row dd span { display: block; }
+.legal__table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 15px; }
+.legal__table caption { text-align: left; font-size: 12.5px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-text); padding-bottom: 10px; }
+.legal__table th, .legal__table td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.legal__table th { font-size: 12.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--navy); }
+.legal__table td { color: var(--ink-soft); font-weight: 300; }
+.legal__table td code { white-space: nowrap; }
+.legal__table td small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-faint); }
+.legal__table .legal__todo { margin-top: 8px; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .legal__toc ol { grid-template-columns: 1fr; }
+  .legal__row { grid-template-columns: 1fr; padding: 14px 0; }
+  .legal__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .legal__table, .legal__table tbody, .legal__table tr, .legal__table td { display: block; width: 100%; }
+  .legal__table tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .legal__table td { border: 0; padding: 3px 0; }
+  .legal__table td::before { content: attr(data-label); display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-text); }
+  .legal__table td:first-child::before { display: none; }
+  .legal__table td:first-child { font-size: 16px; }
+}
 
 /* =========================================================================
    SCROLL REVEALS
