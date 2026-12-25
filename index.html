@@ -54,14 +54,14 @@
   <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-  <link rel="modulepreload" href="js/exp/experience.js?v=20261225d" fetchpriority="low">
-  <link rel="modulepreload" href="js/exp/stage-KGKANBUL.js" fetchpriority="low" data-stage-chunk>
+  <link rel="modulepreload" href="js/exp/experience.js?v=20261225e" fetchpriority="low">
+  <link rel="modulepreload" href="js/exp/stage-VX7X6HFO.js" fetchpriority="low" data-stage-chunk>
   <link rel="modulepreload" href="js/exp/chunk-O2XFH626.js" fetchpriority="low" data-stage-chunk>
   <!-- 3D stage data: same CORS mode and URLs as the loader in src/stage.js (2048 px labels on desktop, 1024 px on touch / small screens) -->
   <link rel="preload" href="/assets/3d/can-profile.json?v=8e92d12e" as="fetch" crossorigin="anonymous" fetchpriority="low">
   <link rel="preload" href="/assets/3d/label-still-2048.webp?v=8e92d12e" as="fetch" crossorigin="anonymous" media="(hover: hover) and (pointer: fine) and (min-width: 600px) and (min-height: 600px)" fetchpriority="low">
   <link rel="preload" href="/assets/3d/label-still-1024.webp?v=8e92d12e" as="fetch" crossorigin="anonymous" media="not all and (hover: hover) and (pointer: fine) and (min-width: 600px) and (min-height: 600px)" fetchpriority="low">
-  <link rel="stylesheet" href="css/aquva.css?v=20261225d">
+  <link rel="stylesheet" href="css/aquva.css?v=20261225e">
 
   <script>
     /* Before first paint: JS styles, language (URL > manual > browser > EN; crawlers HR), pre-launch
@@ -87,6 +87,7 @@
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         inside = sessionStorage.getItem('aquva-entered') === '1' && document.referrer.indexOf(location.origin + '/') === 0 && !(nav && nav.type === 'reload');
       } catch (e) {}
+      try { if (!inside) history.scrollRestoration = 'manual'; } catch (e) {}   /* a reload must not scroll the page under the entry screen */
       if (!inside) c.push('launch-on', 'launch-lock');
       if (lang !== 'hr') { c.push('i18n-pending'); d.lang = lang; }
       d.className = c.join(' ');
@@ -102,7 +103,7 @@
   <script src="js/i18n.js?v=20261225a" defer fetchpriority="high"></script>
   <script src="js/i18n-2027.js?v=20261225a" defer fetchpriority="high"></script>
   <script src="js/shop-data.js?v=20261225c" defer fetchpriority="high"></script>
-  <script src="js/site.js?v=20261225c" defer fetchpriority="high"></script>
+  <script src="js/site.js?v=20261225d" defer fetchpriority="high"></script>
   <script src="js/cart.js?v=20261122a" defer fetchpriority="high"></script>
   <script src="js/consent.js?v=20261209a" defer fetchpriority="high"></script>
   <script src="js/newsletter-config.js?v=20261209a" defer></script>
@@ -114,7 +115,7 @@
        js/analytics.js (first-party AQUVA Analytics) checks the analytics consent itself. -->
   <!-- The cinematic layer (3D can, smooth scroll, motion). Loaded after the scripts above; the page is
        complete and usable without it. -->
-  <script type="module" src="js/exp/experience.js?v=20261225d"></script>
+  <script type="module" src="js/exp/experience.js?v=20261225e"></script>
 
   <script type="application/ld+json">
   {

@@ -451,7 +451,20 @@
     }
     setSiteInert(true);
     document.addEventListener("focusin", keepFocusInLaunch, true);
-    $("[data-launch-enter]", launch).addEventListener("click", enterSite);
+    var cta = $("[data-launch-enter]", launch), finger = null;
+    cta.addEventListener("click", enterSite);                                 // mouse, keyboard, assistive technology
+    // Finger or pen: lifting it on (or right next to) the button is enough. Browsers drop the "click" when the finger slipped a little.
+    cta.addEventListener("pointerdown", function (e) { finger = e.pointerType === "mouse" ? null : e.pointerId; });
+    cta.addEventListener("pointercancel", function () { finger = null; });
+    cta.addEventListener("pointerup", function (e) {
+      if (finger === null || e.pointerId !== finger) return;
+      finger = null;
+      var r = cta.getBoundingClientRect(), m = 24;
+      if (e.clientX < r.left - m || e.clientX > r.right + m || e.clientY < r.top - m || e.clientY > r.bottom + m) return;
+      launch.style.pointerEvents = "auto";                                   // the click that follows must not reach the page underneath
+      setTimeout(function () { if (launch) launch.style.pointerEvents = ""; }, 450);
+      enterSite();
+    });
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     var holdTop = function () {
       if (!launchEntered && (window.scrollX || window.scrollY)) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
