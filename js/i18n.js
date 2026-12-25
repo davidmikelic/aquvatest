@@ -95,7 +95,7 @@ window.AQUVA_I18N = {
     "footer.impressum": "Impressum",
     "privacy.full": "Cijela politika privatnosti",
     "footer.top": "Natrag na vrh",
-    "footer.instagram": "AQUVA na Instagramu: @aquva.hr (otvara se u novoj kartici)",
+    "footer.instagram": "AQUVA na Instagramu: @aquva.water (otvara se u novoj kartici)",
 
     "privacy.title": "Vaša privatnost",
     "privacy.p1": "Marketinško praćenje ne koristimo. U Vašem pregledniku spremamo ono što je potrebno za rad stranice: odabrani jezik, sadržaj košarice i Vaše postavke kolačića. Samo ako u postavkama kolačića dopustite analitiku, na vlastitom poslužitelju (bez Google Analyticsa i drugih trećih strana) bilježimo koje stranice otvarate, s koje stranice ste došli (samo domenu) i oznake kampanje (UTM), jezik, vrstu uređaja, preglednika i operativnog sustava, državu ako je naš poslužitelj dostavi, vrijeme na stranici te radnje poput prijave na newsletter. Za to u pregledniku spremamo nasumičnu oznaku koja se mijenja svaki mjesec i oznaku sesije. IP adresu, ime ni e-mail adresu za to ne koristimo. Ti se podaci brišu nakon 24 mjeseca, a privolu možete povući u bilo kojem trenutku u postavkama kolačića.",
@@ -345,7 +345,7 @@ window.AQUVA_I18N = {
     "footer.impressum": "Legal notice",
     "privacy.full": "Full privacy policy",
     "footer.top": "Back to top",
-    "footer.instagram": "AQUVA on Instagram: @aquva.hr (opens in a new tab)",
+    "footer.instagram": "AQUVA on Instagram: @aquva.water (opens in a new tab)",
 
     "privacy.title": "Your privacy",
     "privacy.p1": "We use no marketing tracking. In your browser we store what the site needs to work: your language, your cart and your cookie settings. Only if you allow Analytics in the cookie settings do we record, on our own server (no Google Analytics or other third parties), which pages you open, the website you came from (domain only) and campaign (UTM) tags, your language, the type of device, browser and operating system, your country if our server provides it, time on page and actions such as a newsletter sign-up. For this we keep a random identifier that changes every month and a session identifier in your browser. We do not use your IP address, name or email address for this. These data are deleted after 24 months, and you can withdraw your consent at any time in the cookie settings.",
@@ -595,7 +595,7 @@ window.AQUVA_I18N = {
     "footer.impressum": "Note legali",
     "privacy.full": "Informativa sulla privacy completa",
     "footer.top": "Torna su",
-    "footer.instagram": "AQUVA su Instagram: @aquva.hr (si apre in una nuova scheda)",
+    "footer.instagram": "AQUVA su Instagram: @aquva.water (si apre in una nuova scheda)",
 
     "privacy.title": "La Sua privacy",
     "privacy.p1": "Non utilizziamo tracciamento pubblicitario. Nel Suo browser salviamo ciò che serve al funzionamento del sito: la lingua, il carrello e le impostazioni dei cookie. Solo se nelle impostazioni dei cookie consente l'analisi, registriamo sul nostro server (senza Google Analytics né altri terzi) quali pagine apre, il sito da cui proviene (solo il dominio) e i parametri di campagna (UTM), la lingua, il tipo di dispositivo, browser e sistema operativo, il paese se il nostro server lo fornisce, il tempo sulla pagina e azioni come l'iscrizione alla newsletter. A tale scopo salviamo nel Suo browser un identificativo casuale che cambia ogni mese e un identificativo di sessione. Non utilizziamo per questo il Suo indirizzo IP, il nome o l'indirizzo email. Questi dati vengono cancellati dopo 24 mesi e può revocare il consenso in qualsiasi momento nelle impostazioni dei cookie.",
@@ -845,7 +845,7 @@ window.AQUVA_I18N = {
     "footer.impressum": "Impressum",
     "privacy.full": "Vollständige Datenschutzerklärung",
     "footer.top": "Nach oben",
-    "footer.instagram": "AQUVA auf Instagram: @aquva.hr (öffnet in neuem Tab)",
+    "footer.instagram": "AQUVA auf Instagram: @aquva.water (öffnet in neuem Tab)",
 
     "privacy.title": "Ihre Privatsphäre",
     "privacy.p1": "Wir verwenden kein Marketing-Tracking. In Ihrem Browser speichern wir, was für den Betrieb nötig ist: Ihre Sprache, Ihren Warenkorb und Ihre Cookie-Einstellungen. Nur wenn Sie in den Cookie-Einstellungen Analysen erlauben, erfassen wir auf unserem eigenen Server (ohne Google Analytics oder andere Dritte), welche Seiten Sie öffnen, von welcher Website Sie kommen (nur die Domain) und Kampagnen-Kennzeichnungen (UTM), Ihre Sprache, die Art von Gerät, Browser und Betriebssystem, Ihr Land, falls unser Server es liefert, die Verweildauer sowie Aktionen wie eine Newsletter-Anmeldung. Dazu speichern wir in Ihrem Browser eine zufällige Kennung, die sich jeden Monat ändert, und eine Sitzungskennung. Ihre IP-Adresse, Ihren Namen oder Ihre E-Mail-Adresse verwenden wir dafür nicht. Diese Daten werden nach 24 Monaten gelöscht, und Sie können Ihre Einwilligung jederzeit in den Cookie-Einstellungen widerrufen.",

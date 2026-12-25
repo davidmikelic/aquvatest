@@ -258,6 +258,7 @@
   // Never after a successful sign-up; otherwise at most once per COOLDOWN (24 h), across refreshes,
   // pages and later visits. Closing the popup does not change anything: the clock starts when it is shown.
   function popupAllowed() {
+    if (document.body.classList.contains("page-legal")) return false;    // never on Impressum / privacy policy
     if (store.get(K_SUB) === "1") return false;
     var t = lastShown();
     return !t || Date.now() - t >= COOLDOWN;
