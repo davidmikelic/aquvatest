@@ -2,6 +2,9 @@
    AQUVA 2027 — shop (home, product detail, checkout, confirmation)
    The markup comes from js/shop.js (unchanged logic); shared chrome lives in aquva.css.
    ========================================================================= */
+
+/* the products are drawn by js/shop.js: the footer starts below the screen, so nothing jumps when they appear */
+.page-shop main { min-height: 100vh; }
 .page-shop { --section-y: clamp(80px, 12vw, 180px); background: #FFFFFF; color: var(--navy); }
 .container { width: min(var(--maxw), 100% - 2 * var(--gutter)); margin-inline: auto; }
 

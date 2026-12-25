@@ -49,8 +49,8 @@
 
   <link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jost-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/aquva.css?v=20261225b">
-  <link rel="stylesheet" href="/css/shop.css?v=20261225b">
+  <link rel="stylesheet" href="/css/aquva.css?v=20261225c">
+  <link rel="stylesheet" href="/css/shop.css?v=20261225c">
 
   <script>
     /* Before first paint: JS styles, language (URL > manual > browser > EN; crawlers HR), pre-launch
@@ -88,8 +88,8 @@
   </script>
   <script src="/js/i18n.js?v=20261225a" defer></script>
   <script src="/js/i18n-2027.js?v=20261225a" defer></script>
-  <script src="/js/shop-data.js?v=20261206a" defer></script>
-  <script src="/js/site.js?v=20261225b" defer></script>
+  <script src="/js/shop-data.js?v=20261225c" defer></script>
+  <script src="/js/site.js?v=20261225c" defer></script>
   <script src="/js/cart.js?v=20261122a" defer></script>
   <script src="/js/shop.js?v=20261206a" defer></script>
   <script src="/js/consent.js?v=20261209a" defer></script>
@@ -173,6 +173,19 @@
     </div>
     <p class="launch__foot micro" aria-hidden="true">330 ML · STILL · SPARKLING</p>
   </div>
+  <script>
+    /* The entry screen speaks the visitor's language at once, before the dictionary has loaded.
+       Same texts as launch.* and gate.loading in js/i18n.js and js/i18n-2027.js (compared by automation/tests/gate-texts.js). */
+    (function () {
+      var T = {
+        en: ["COMING SOON", "Loading", "FEEL THE DIFFERENCE.", "LAUNCHING IN EARLY 2027.", "DISCOVER AQUVA"],
+        it: ["PROSSIMAMENTE", "Caricamento", "SENTI LA DIFFERENZA.", "IN ARRIVO ALL'INIZIO DEL 2027.", "SCOPRI AQUVA"],
+        de: ["DEMNÄCHST", "Wird geladen", "SPÜRE DEN UNTERSCHIED.", "START ANFANG 2027.", "AQUVA ENTDECKEN"]
+      }[window.AQUVA_BOOT && AQUVA_BOOT.lang];
+      if (T) document.querySelectorAll("#launch [data-i18n]").forEach(function (e, i) { e.textContent = T[i]; });
+      document.documentElement.classList.add("gate-text");
+    })();
+  </script>
 
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Preskoči na sadržaj</a>
 

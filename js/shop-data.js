@@ -90,6 +90,6 @@ window.AQUVA_SHOP = (function () {
     formatLitres: function (ml) {
       return new Intl.NumberFormat(locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(ml / 1000) + " L";
     },
-    formatNumber: function (n) { return new Intl.NumberFormat(locale()).format(n); }
+    formatNumber: function (n) { return n < 1000 ? String(n) : new Intl.NumberFormat(locale()).format(n); }   // whole numbers; Intl is slow to start
   };
 })();

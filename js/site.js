@@ -418,8 +418,11 @@
     requestAnimationFrame(gateTick);
   }
   window.addEventListener("load", function () { gate.page = 1; });
+  // the 3D can is not there yet: its photo stands in until it is
+  function standIn() { if (document.body.hasAttribute("data-stage") && !$("#stage.is-3d")) doc.classList.add("stage-late"); }
   function enterSite() {
     if (!launch || launchEntered) return;
+    standIn();
     launchEntered = true;
     store.set("aquva-entered", "1", true);
     document.removeEventListener("focusin", keepFocusInLaunch, true);
@@ -442,6 +445,7 @@
     if (!launch) { window.AQUVA.entered = true; return; }
     if (!doc.classList.contains("launch-on")) {
       launch.parentNode.removeChild(launch); launch = null;
+      standIn();
       window.AQUVA.entered = true;
       return;
     }
@@ -452,7 +456,7 @@
     var holdTop = function () {
       if (!launchEntered && (window.scrollX || window.scrollY)) window.scrollTo({ top: 0, left: 0, behavior: "instant" });
     };
-    holdTop();
+    requestAnimationFrame(holdTop);                       // reading the scroll position now would force the whole layout into this task
     window.addEventListener("scroll", holdTop, { passive: true });
     window.addEventListener("hashchange", holdTop);
     requestAnimationFrame(function () { doc.classList.add("launch-in"); launch.focus({ preventScroll: true }); });
@@ -490,7 +494,7 @@
       });
       footParts.forEach(function (el) { footObserver.observe(el); });
     }
-    new MutationObserver(function () { syncToTop(window.scrollY); }).observe(doc, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(function () { requestAnimationFrame(function () { syncToTop(window.scrollY); }); }).observe(doc, { attributes: true, attributeFilter: ["class"] });
   }
 
   /* ---------------------------------------------------------------------
@@ -500,5 +504,5 @@
   makeBubbles(document);
   initLaunch();
   requestTick();
-  syncToTop(window.scrollY);
+  requestAnimationFrame(function () { syncToTop(window.scrollY); });
 })();
