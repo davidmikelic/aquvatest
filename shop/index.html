@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hr" class="no-js theme-light">
+<html lang="hr" class="no-js">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -10,7 +10,7 @@
   <meta name="author" content="AQUVA D.P. d.o.o.">
   <meta name="application-name" content="AQUVA">
   <meta name="apple-mobile-web-app-title" content="AQUVA">
-  <meta name="theme-color" content="#F3FAFF">
+  <meta name="theme-color" content="#020B1A">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AQUVA D.P. d.o.o.">
@@ -49,14 +49,14 @@
 
   <link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jost-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/aquva.css?v=20261225c">
-  <link rel="stylesheet" href="/css/shop.css?v=20261225c">
+  <link rel="stylesheet" href="/css/aquva.css?v=20261225d">
+  <link rel="stylesheet" href="/css/shop.css?v=20261225d">
 
   <script>
     /* Before first paint: JS styles, language (URL > manual > browser > EN; crawlers HR), pre-launch
        screen (every fresh visit and reload; skipped when moving between pages of the site), canonical. */
     (function () {
-      var d = document.documentElement, c = ['js', 'theme-light'], ok = /^(hr|en|it|de)$/;
+      var d = document.documentElement, c = ['js'], ok = /^(hr|en|it|de)$/;
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var lang = null, src = 'default', urlLang = null, inside = false;
       var bot = /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|embedly|whatsapp|telegram|headless/i.test(navigator.userAgent);
@@ -71,6 +71,7 @@
       }
       lang = lang || 'hr';
       if (reduce) c.push('reduced');
+      if (innerWidth <= 760 && innerHeight <= 720) c.push('low');   /* low phone screen, see html.low in aquva.css */
       try {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         inside = sessionStorage.getItem('aquva-entered') === '1' && document.referrer.indexOf(location.origin + '/') === 0 && !(nav && nav.type === 'reload');
@@ -253,8 +254,8 @@
     <noscript>
       <div class="wrap" style="padding:160px 0 120px;max-width:720px;margin:0 auto">
         <h1 style="font-weight:400;letter-spacing:-.02em">AQUVA Trgovina</h1>
-        <p style="color:rgba(6,59,122,.76);font-weight:300">AQUVA Still i AQUVA Sparkling u limenci od 330 ml, kao jedna limenka ili paket od 6. Pogledajte dostupna pakiranja.</p>
-        <p style="margin-top:24px;color:rgba(6,59,122,.76);font-weight:300">Trgovina zahtijeva JavaScript. · The shop requires JavaScript. · Il negozio richiede JavaScript. · Der Shop benötigt JavaScript.</p>
+        <p style="color:rgba(229,244,255,.76);font-weight:300">AQUVA Still i AQUVA Sparkling u limenci od 330 ml, kao jedna limenka ili paket od 6. Pogledajte dostupna pakiranja.</p>
+        <p style="margin-top:24px;color:rgba(229,244,255,.76);font-weight:300">Trgovina zahtijeva JavaScript. · The shop requires JavaScript. · Il negozio richiede JavaScript. · Der Shop benötigt JavaScript.</p>
         <p style="margin-top:28px"><a href="/">AQUVA</a> · <a href="mailto:info@aquva.hr">info@aquva.hr</a></p>
       </div>
     </noscript>
@@ -263,7 +264,6 @@
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="wrap">
-      <p class="footer__line" aria-hidden="true"><span data-i18n="footer.line">Novi val svježine.</span></p>
       <div class="footer__top">
         <div class="footer__brand">
           <a class="brand" href="/" aria-label="AQUVA">

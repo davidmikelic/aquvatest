@@ -49,8 +49,8 @@
 
   <link rel="preload" href="/assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/jost-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/aquva.css?v=20261225c">
-  <link rel="stylesheet" href="/css/legal.css?v=20261225c">
+  <link rel="stylesheet" href="/css/aquva.css?v=20261225d">
+  <link rel="stylesheet" href="/css/legal.css?v=20261225d">
 
   <script>
     /* Legal pages: same language order as the rest of the site (URL > this visit > manual choice > browser,
@@ -69,6 +69,7 @@
         lang = lang || 'en'; src = 'browser';
       }
       lang = lang || 'hr';
+      if (innerWidth <= 760 && innerHeight <= 720) c.push('low');   /* low phone screen, see html.low in aquva.css */
       if (lang !== 'hr') { c.push('i18n-pending'); d.lang = lang; }
       d.className = c.join(' ');
       window.AQUVA_BOOT = { lang: lang, source: src, urlLang: urlLang };
@@ -268,7 +269,6 @@
   <!-- ================= FOOTER ================= -->
   <footer class="footer">
     <div class="wrap">
-      <p class="footer__line" aria-hidden="true"><span data-i18n="footer.line">Novi val svježine.</span></p>
       <div class="footer__top">
         <div class="footer__brand">
           <a class="brand" href="/" aria-label="AQUVA">
