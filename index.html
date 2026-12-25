@@ -10,7 +10,8 @@
   <meta name="author" content="AQUVA D.P. d.o.o.">
   <meta name="application-name" content="AQUVA">
   <meta name="apple-mobile-web-app-title" content="AQUVA">
-  <meta name="theme-color" content="#FFFFFF">
+  <meta name="theme-color" content="#020B1A">
+  <meta name="color-scheme" content="dark light">
   <!-- Google Search Console: paste the verification tag from Search Console here, e.g.
        <meta name="google-site-verification" content="..."> (do not invent a value). -->
 
@@ -25,8 +26,6 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="AQUVA uskoro: AQUVA Sparkling i AQUVA Still u limenkama od 330 ml stižu početkom 2027.">
-  <meta name="twitter:image" content="https://www.aquva-test.com/assets/img/aquva-prelaunch-og-1200x630.jpg">
-  <meta name="twitter:image:alt" content="AQUVA uskoro: AQUVA Sparkling i AQUVA Still u limenkama od 330 ml stižu početkom 2027.">
   <meta property="og:locale" content="hr_HR">
   <meta property="og:locale:alternate" content="en_GB">
   <meta property="og:locale:alternate" content="it_IT">
@@ -34,6 +33,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="AQUVA | Voda u aluminijskoj limenci, stiže početkom 2027.">
   <meta name="twitter:description" content="AQUVA negazirana i gazirana voda u aluminijskoj limenci od 330 ml. Novi val svježine stiže početkom 2027.">
+  <meta name="twitter:image" content="https://www.aquva-test.com/assets/img/aquva-prelaunch-og-1200x630.jpg">
+  <meta name="twitter:image:alt" content="AQUVA uskoro: AQUVA Sparkling i AQUVA Still u limenkama od 330 ml stižu početkom 2027.">
 
   <link rel="canonical" href="https://www.aquva.hr/">
   <link rel="alternate" hreflang="hr" href="https://www.aquva.hr/">
@@ -52,27 +53,27 @@
 
   <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Preload the intro loader image exactly (no imagesrcset, avoids competing 280/420 downloads). -->
-  <link rel="preload" as="image" type="image/webp" href="assets/img/can-still-420.webp">
-  <link rel="stylesheet" href="css/main.css?v=20261224a">
-  <!-- Instrument Serif is below-the-fold only; load after first paint (font-face only, no layout FOUC). -->
-  <link rel="stylesheet" href="css/fonts-serif.css?v=20261122a" media="print" onload="this.media='all'">
-  <noscript><link rel="stylesheet" href="css/fonts-serif.css?v=20261122a"></noscript>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="js/exp/experience.js?v=20261225a">
+  <link rel="modulepreload" href="js/exp/stage-TI5K33CK.js" fetchpriority="low" data-stage-chunk>
+  <link rel="modulepreload" href="js/exp/chunk-O2XFH626.js" fetchpriority="low" data-stage-chunk>
+  <!-- 3D stage data: same CORS mode and URLs as the loader in src/stage.js (2048 px labels on desktop, 1024 px on touch / small screens) -->
+  <link rel="preload" href="/assets/3d/can-profile.json" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="preload" href="/assets/3d/label-still-2048.webp" as="image" type="image/webp" crossorigin="anonymous" media="(hover: hover) and (pointer: fine) and (min-width: 600px) and (min-height: 600px)" fetchpriority="low">
+  <link rel="preload" href="/assets/3d/label-still-1024.webp" as="image" type="image/webp" crossorigin="anonymous" media="not all and (hover: hover) and (pointer: fine) and (min-width: 600px) and (min-height: 600px)" fetchpriority="low">
+  <link rel="stylesheet" href="css/aquva.css?v=20261225b">
 
   <script>
-    /* Runs before first paint: enables JS styles, decides whether the intro and the pre-launch
-       screen show, picks the language (URL > manual choice > browser/device language, else
-       English; crawlers always get the Croatian default) and writes a self-referencing canonical. */
+    /* Before first paint: JS styles, language (URL > manual > browser > EN; crawlers HR), pre-launch
+       screen (every fresh visit and reload; skipped when moving between pages of the site), canonical. */
     (function () {
       var d = document.documentElement, c = ['js'], ok = /^(hr|en|it|de)$/;
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var seen = false, lang = null, src = 'default', urlLang = null, inside = false;
-      // UA bots only (not navigator.webdriver): Lighthouse mobile emulates a normal phone UA and
-      // must still run the intro like a first visit, otherwise LCP shifts to the heavier hero can.
+      var lang = null, src = 'default', urlLang = null, inside = false;
       var bot = /bot|crawl|spider|slurp|lighthouse|preview|facebookexternalhit|embedly|whatsapp|telegram|headless/i.test(navigator.userAgent);
-      try { seen = sessionStorage.getItem('aquva-intro') === '1'; } catch (e) {}
       try { urlLang = new URLSearchParams(location.search).get('lang'); } catch (e) {}
       if (ok.test(urlLang)) { lang = urlLang; src = 'url'; } else { urlLang = null; }
+      if (!lang) { try { var vl = sessionStorage.getItem('aquva-lang-visit'); if (ok.test(vl)) { lang = vl; src = 'visit'; } } catch (e) {} }
       if (!lang) { try { var m = localStorage.getItem('aquva-lang'); if (ok.test(m)) { lang = m; src = 'manual'; } } catch (e) {} }
       if (!lang && !bot) {
         var list = navigator.languages || [navigator.language || ''];
@@ -80,9 +81,7 @@
         lang = lang || 'en'; src = 'browser';
       }
       lang = lang || 'hr';
-      c.push(seen || reduce ? 'intro-seen' : 'intro-playing');
-      // Pre-launch screen on every fresh visit and reload; skipped only when moving between pages of
-      // the site in this tab after "Discover AQUVA" (same-origin referrer, not a reload).
+      if (reduce) c.push('reduced');
       try {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         inside = sessionStorage.getItem('aquva-entered') === '1' && document.referrer.indexOf(location.origin + '/') === 0 && !(nav && nav.type === 'reload');
@@ -91,19 +90,17 @@
       if (lang !== 'hr') { c.push('i18n-pending'); d.lang = lang; }
       d.className = c.join(' ');
       window.AQUVA_BOOT = { lang: lang, source: src, urlLang: urlLang };
-      // Only the production host may be indexed; test/preview hosts (e.g. www.aquva-test.com) are noindex
       if (location.hostname !== 'www.aquva.hr') { var rb = document.querySelector('meta[name="robots"]'); if (rb) rb.setAttribute('content', 'noindex, nofollow'); }
-      // Self-referencing canonical: update the static tag (exactly one canonical), create it only if missing
       var l = document.querySelector('link[rel="canonical"]');
       if (!l) { l = document.createElement('link'); l.rel = 'canonical'; document.head.appendChild(l); }
       l.href = 'https://www.aquva.hr' + location.pathname.replace(/index\.html$/, '') + (urlLang && urlLang !== 'hr' ? '?lang=' + urlLang : '');
-      // og:url always equals the canonical (one consistent URL for crawlers and social previews)
       var ou = document.querySelector('meta[property="og:url"]'); if (ou) ou.setAttribute('content', l.href);
     })();
   </script>
   <script src="js/i18n.js?v=20261225a" defer></script>
+  <script src="js/i18n-2027.js?v=20261225a" defer></script>
   <script src="js/shop-data.js?v=20261206a" defer></script>
-  <script src="js/main.js?v=20261205a" defer></script>
+  <script src="js/site.js?v=20261225b" defer></script>
   <script src="js/cart.js?v=20261122a" defer></script>
   <script src="js/consent.js?v=20261209a" defer></script>
   <script src="js/newsletter-config.js?v=20261209a" defer></script>
@@ -113,6 +110,9 @@
        <script type="text/plain" data-consent="analytics" data-src="https://..."></script>
        so js/consent.js only activates them after the visitor consents. None are configured;
        js/analytics.js (first-party AQUVA Analytics) checks the analytics consent itself. -->
+  <!-- The cinematic layer (3D can, smooth scroll, motion). Loaded after the scripts above; the page is
+       complete and usable without it. -->
+  <script type="module" src="js/exp/experience.js?v=20261225a"></script>
 
   <script type="application/ld+json">
   {
@@ -154,100 +154,76 @@
   }
   </script>
 </head>
-<body>
+<body class="home" data-stage>
 
-  <!-- ============ SIGNATURE LOADER: a drop falls from the can ============ -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__surface"></div>
-    <div class="loader__pour"><img src="assets/img/can-still-420.webp" alt="" width="420" height="840" fetchpriority="high" decoding="async"></div>
-    <svg class="loader__drop" viewBox="0 0 20 28" aria-hidden="true">
-      <defs>
-        <radialGradient id="dropGrad" cx="36%" cy="60%" r="72%">
-          <stop offset="0" stop-color="#A9D3F8"/>
-          <stop offset=".42" stop-color="#3E93EA"/>
-          <stop offset=".78" stop-color="#0B72E0"/>
-          <stop offset="1" stop-color="#0A2A6B"/>
-        </radialGradient>
-        <linearGradient id="dropRim" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-          <stop offset="1" stop-color="#fff" stop-opacity=".55"/>
-        </linearGradient>
-      </defs>
-      <path d="M10 0C10 0 0 12.6 0 18a10 10 0 0 0 20 0C20 12.6 10 0 10 0Z" fill="url(#dropGrad)"/>
-      <path d="M10 1.2C10 1.2 .9 13 .9 18a9.1 9.1 0 0 0 18.2 0C19.1 13 10 1.2 10 1.2Z" fill="none" stroke="url(#dropRim)" stroke-width=".6"/>
-      <ellipse cx="6.4" cy="16.6" rx="1.7" ry="3.2" fill="#fff" opacity=".62" transform="rotate(-14 6.4 16.6)"/>
-      <circle cx="13.6" cy="22.4" r=".9" fill="#fff" opacity=".35"/>
-    </svg>
-    <span class="loader__bloom"></span>
-    <span class="loader__ripple" style="--i:0"></span>
-    <span class="loader__ripple" style="--i:1"></span>
-    <span class="loader__ripple" style="--i:2"></span>
-    <div class="loader__splash">
-      <i style="--x:-34px;--y:-38px"></i><i style="--x:-16px;--y:-56px"></i><i style="--x:4px;--y:-64px"></i>
-      <i style="--x:20px;--y:-50px"></i><i style="--x:36px;--y:-30px"></i>
-    </div>
-    <div class="loader__brand">
-      <img src="assets/img/aquva-mark-320.webp" srcset="assets/img/aquva-mark-160.webp 160w, assets/img/aquva-mark-320.webp 320w" sizes="92px" alt="" width="320" height="256">
-      <span class="wordmark">AQUVA</span>
+  <!-- ================= VISUAL LAYERS (fixed) ================= -->
+  <canvas class="bg" id="bg" aria-hidden="true"></canvas>
+  <div class="stage" id="stage" aria-hidden="true">
+    <!-- Shown until the 3D can is ready, and as the fallback without WebGL. -->
+    <div class="stage__fallback" data-fallback>
+      <img class="stage__img stage__img--still" src="assets/img/can-still-520.webp"
+           srcset="assets/img/can-still-420.webp 420w, assets/img/can-still-520.webp 520w, assets/img/can-still-760.webp 760w"
+           sizes="(orientation: portrait) 40vw, 22vh" width="760" height="1520" alt="" decoding="async" fetchpriority="high">
+      <img class="stage__img stage__img--sparkling" src="assets/img/can-sparkling-520.webp"
+           srcset="assets/img/can-sparkling-420.webp 420w, assets/img/can-sparkling-520.webp 520w, assets/img/can-sparkling-760.webp 760w"
+           sizes="(orientation: portrait) 40vw, 22vh" width="760" height="1520" alt="" decoding="async" loading="lazy">
     </div>
   </div>
+  <div class="veil" aria-hidden="true"></div>
 
-  <!-- ============ PRE-LAUNCH SCREEN: first view after the loader; the site stays inert until the CTA ============ -->
+  <!-- ================= PRE-LAUNCH SCREEN / LOADING GATE ================= -->
   <div class="launch" id="launch" role="dialog" aria-modal="true" aria-labelledby="launch-title" tabindex="-1">
-    <span class="launch__glow launch__glow--a" aria-hidden="true"></span>
-    <span class="launch__glow launch__glow--b" aria-hidden="true"></span>
+    <div class="launch__rays" aria-hidden="true"></div>
     <div class="launch__top">
-      <div class="brand launch__brand">
-        <img class="brand__mark" src="assets/img/aquva-mark-320.webp" srcset="assets/img/aquva-mark-160.webp 160w, assets/img/aquva-mark-320.webp 320w" sizes="56px" alt="" width="320" height="256">
-        <span class="wordmark">AQUVA</span>
+      <p class="micro launch__badge"><span class="dot" aria-hidden="true"></span><span data-i18n="launch.badge">USKORO</span></p>
+      <div class="launch__langs" role="group" aria-label="Jezik" data-i18n-attr="aria-label:a11y.language">
+        <button type="button" data-lang-inline="hr" lang="hr" aria-pressed="true">HR</button>
+        <button type="button" data-lang-inline="en" lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang-inline="it" lang="it" aria-pressed="false">IT</button>
+        <button type="button" data-lang-inline="de" lang="de" aria-pressed="false">DE</button>
       </div>
-      <p class="launch__badge" data-i18n="launch.badge">USKORO</p>
     </div>
-    <div class="launch__head">
-      <p class="eyebrow launch__eyebrow" data-i18n="launch.eyebrow">OSJETI RAZLIKU.</p>
-      <h2 class="launch__title" id="launch-title" data-i18n="launch.title">STIŽE POČETKOM 2027.</h2>
+    <div class="launch__center">
+      <img class="launch__mark" src="assets/img/aquva-mark-320.webp" srcset="assets/img/aquva-mark-160.webp 160w, assets/img/aquva-mark-320.webp 320w" sizes="120px" alt="" width="320" height="256">
+      <p class="launch__word wordmark" aria-hidden="true">AQUVA</p>
+      <div class="launch__load" aria-hidden="true">
+        <span class="launch__count" data-gate-count>000</span>
+        <span class="launch__bar"><i data-gate-bar></i></span>
+        <span class="launch__label" data-i18n="gate.loading">Učitavanje</span>
+      </div>
+      <div class="launch__copy">
+        <p class="micro launch__eyebrow" data-i18n="launch.eyebrow">OSJETI RAZLIKU.</p>
+        <h2 class="launch__title" id="launch-title" data-i18n="launch.title">STIŽE POČETKOM 2027.</h2>
+        <button class="btn btn--light launch__cta" type="button" data-launch-enter data-magnetic>
+          <span data-i18n="launch.cta">UPOZNAJTE AQUVU</span>
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
     </div>
-    <figure class="launch__visual">
-      <img class="launch__img" src="assets/img/aquva-launch-hero-1200.webp"
-           srcset="assets/img/aquva-launch-hero-800.webp 800w, assets/img/aquva-launch-hero-1200.webp 1200w, assets/img/aquva-launch-hero-web-optimized.webp 1745w"
-           sizes="(orientation: portrait) calc(100vw - 2 * clamp(20px, 5vw, 64px)), (max-height: 600px) 54vw, min(calc(100vw - 2 * clamp(20px, 5vw, 64px)), 1520px, calc(149vh - 560px))"
-           width="1745" height="1170" fetchpriority="high" decoding="async"
-           alt="AQUVA Sparkling (gazirana) i AQUVA Still (negazirana) u limenkama od 330 ml" data-i18n-attr="alt:launch.alt">
-    </figure>
-    <div class="launch__foot">
-      <button class="btn btn--primary launch__cta" type="button" data-launch-enter>
-        <span data-i18n="launch.cta">UPOZNAJTE AQUVU</span>
-        <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </div>
+    <p class="launch__foot micro" aria-hidden="true">330 ML · STILL · SPARKLING</p>
   </div>
 
   <a class="skip-link" href="#main" data-i18n="a11y.skip">Preskoči na sadržaj</a>
 
-  <!-- ============ HEADER ============ -->
+  <!-- ================= HEADER ================= -->
   <header class="header" id="header">
     <div class="header__inner">
       <a class="brand" href="#home" aria-label="AQUVA">
-        <img class="brand__mark" src="assets/img/aquva-mark-320.webp" srcset="assets/img/aquva-mark-160.webp 160w, assets/img/aquva-mark-320.webp 320w" sizes="56px" alt="" width="320" height="256">
+        <img class="brand__mark" src="assets/img/aquva-mark-320.webp" srcset="assets/img/aquva-mark-160.webp 160w, assets/img/aquva-mark-320.webp 320w" sizes="48px" alt="" width="320" height="256">
         <span class="wordmark">AQUVA</span>
       </a>
-
       <nav class="nav" aria-label="Glavna navigacija" data-i18n-attr="aria-label:a11y.navMain">
-        <a class="nav__link" href="#home" data-i18n="nav.home">Početna</a>
         <a class="nav__link" href="#products" data-i18n="nav.products">Proizvodi</a>
         <a class="nav__link" href="#philosophy" data-i18n="nav.philosophy">Naša filozofija</a>
         <a class="nav__link" href="#sustainability" data-i18n="nav.sustainability">Održivost</a>
+        <a class="nav__link" href="#business" data-i18n="nav.business">Partneri</a>
         <a class="nav__link" href="#contact" data-i18n="nav.contact">Kontakt</a>
         <a class="nav__link nav__link--shop" href="shop/" data-i18n="nav.shop">Trgovina</a>
       </nav>
-
       <div class="header__actions">
-        <!-- Globe language selector -->
         <div class="globe" data-globe>
           <button class="globe__btn" type="button" aria-expanded="false" aria-controls="lang-menu" aria-label="Jezik: Hrvatski">
-            <svg class="globe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M12 3v18M3 12h18M4.3 7.6c4.9 1.3 10.5 1.3 15.4 0M4.3 16.4c4.9-1.3 10.5-1.3 15.4 0"/>
-            </svg>
+            <svg class="globe__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4.1" ry="9"/><path d="M12 3v18M3 12h18M4.3 7.6c4.9 1.3 10.5 1.3 15.4 0M4.3 16.4c4.9-1.3 10.5-1.3 15.4 0"/></svg>
             <span class="globe__code" aria-hidden="true">HR</span>
           </button>
           <div class="globe__menu" id="lang-menu">
@@ -260,339 +236,238 @@
             </ul>
           </div>
         </div>
-        <!-- Cart -->
         <button class="cart-btn" type="button" data-cart-open aria-controls="cart" aria-label="Košarica">
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 8.5h13l-1.1 11.5H6.6z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg>
           <span class="cart-btn__count" data-cart-count hidden>0</span>
         </button>
+        <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otvori izbornik" data-i18n-attr="aria-label:a11y.menuOpen">
+          <span></span><span></span>
+        </button>
       </div>
-
-      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu"
-              aria-label="Otvori izbornik" data-i18n-attr="aria-label:a11y.menuOpen">
-        <span></span><span></span>
-      </button>
     </div>
   </header>
 
-  <!-- ============ MOBILE MENU ============ -->
+  <!-- ================= FULL-SCREEN MENU (below 1100 px) ================= -->
   <div class="menu" id="menu" hidden>
     <nav class="menu__nav" aria-label="Glavna navigacija" data-i18n-attr="aria-label:a11y.navMain">
-      <a class="menu__link" href="#home" style="--i:0"><span data-i18n="nav.home">Početna</span></a>
-      <a class="menu__link" href="#products" style="--i:1"><span data-i18n="nav.products">Proizvodi</span></a>
-      <a class="menu__link" href="#philosophy" style="--i:2"><span data-i18n="nav.philosophy">Naša filozofija</span></a>
-      <a class="menu__link" href="#sustainability" style="--i:3"><span data-i18n="nav.sustainability">Održivost</span></a>
-      <a class="menu__link" href="#contact" style="--i:4"><span data-i18n="nav.contact">Kontakt</span></a>
-      <a class="menu__link" href="shop/" style="--i:5"><span data-i18n="nav.shop">Trgovina</span></a>
+      <a class="menu__link" href="#home" style="--i:0"><small>01</small><span data-i18n="nav.home">Početna</span></a>
+      <a class="menu__link" href="#philosophy" style="--i:1"><small>02</small><span data-i18n="nav.philosophy">Naša filozofija</span></a>
+      <a class="menu__link" href="#products" style="--i:2"><small>03</small><span data-i18n="nav.products">Proizvodi</span></a>
+      <a class="menu__link" href="#sustainability" style="--i:3"><small>04</small><span data-i18n="nav.sustainability">Održivost</span></a>
+      <a class="menu__link" href="#business" style="--i:4"><small>05</small><span data-i18n="nav.business">Partneri</span></a>
+      <a class="menu__link" href="#contact" style="--i:5"><small>06</small><span data-i18n="nav.contact">Kontakt</span></a>
+      <a class="menu__link" href="shop/" style="--i:6"><small>→</small><span data-i18n="nav.shop">Trgovina</span></a>
     </nav>
     <div class="menu__foot">
       <a class="menu__mail" href="mailto:info@aquva.hr">info@aquva.hr</a>
+      <span class="micro" data-i18n="footer.line">Novi val svježine.</span>
     </div>
   </div>
 
   <main id="main" tabindex="-1">
 
-    <!-- ============ HERO ============ -->
-    <section class="hero" id="home" aria-labelledby="hero-title">
-      <div class="hero__bg" aria-hidden="true">
-        <div class="hero__glow hero__glow--a"></div>
-        <div class="hero__glow hero__glow--b"></div>
-        <div class="hero__word" data-parallax="0.25">AQUVA</div>
-      </div>
-
-      <div class="hero__inner container">
-        <div class="hero__copy">
-          <p class="eyebrow hero__eyebrow" data-hero="0" data-i18n="hero.eyebrow">Voda u limenci</p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="line"><span class="line__in" data-hero="1" data-i18n="hero.title1">Novi val</span></span>
-            <span class="line"><span class="line__in" data-hero="1" data-i18n="hero.title1b"></span></span>
-            <span class="line"><span class="line__in hero__title-accent" data-hero="2" data-i18n="hero.title2">svježine</span></span>
-          </h1>
-          <p class="hero__sub" data-hero="3" data-i18n="hero.sub">Negazirana i gazirana voda u limenci od 330 ml.</p>
-          <div class="hero__actions" data-hero="4">
-            <a class="btn btn--primary" href="#products">
-              <span data-i18n="hero.cta">Pogledaj ponudu</span>
-              <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </a>
-            <ul class="hero__meta">
-              <li>Still</li><li>Sparkling</li><li>330 ml</li>
-            </ul>
-          </div>
+    <!-- ===== 01 FRONT — hero ===== -->
+    <section class="ch hero" id="home" aria-labelledby="hero-title" data-theme="dark" data-stage-layer="front">
+      <i class="pose" data-pose="intro" style="top:50%" hidden></i>
+      <i class="pose" data-pose="front" style="top:50%"></i>
+      <h1 class="hero__title" id="hero-title">
+        <span class="hero__line hero__line--a" data-split data-i18n="hero2.l1">Novi val</span>
+        <span class="hero__line hero__line--b serif" data-split data-i18n="hero2.l2">svježine.</span>
+      </h1>
+      <div class="hero__foot">
+        <div class="hero__info" data-hero-in>
+          <p class="hero__sub" data-i18n="hero.sub">Negazirana i gazirana voda u limenci od 330 ml.</p>
+          <p class="hero__status micro"><span class="dot" aria-hidden="true"></span><span data-i18n="launch.title">STIŽE POČETKOM 2027.</span></p>
         </div>
-
-        <div class="hero__visual" data-hero="5">
-          <div class="hero__halo" aria-hidden="true"><span></span><span></span><span></span></div>
-          <div class="bubbles bubbles--hero" data-bubbles="14" aria-hidden="true"></div>
-          <div class="hero__can hero__can--back" data-depth="14">
-            <div class="hero__can-float" style="--float-d:-2.5s">
-              <img src="assets/img/can-sparkling-760.webp"
-                   srcset="assets/img/can-sparkling-280.webp 280w, assets/img/can-sparkling-420.webp 420w, assets/img/can-sparkling-520.webp 520w, assets/img/can-sparkling-760.webp 760w"
-                   sizes="(max-width: 520px) 32vw, (max-width: 860px) 180px, min(14.7vw, 212px)" width="760" height="1520"
-                   alt="AQUVA Sparkling, gazirana voda u aluminijskoj limenci od 330 ml"
-                   data-i18n-attr="alt:alt.sparkling" decoding="async">
-            </div>
-          </div>
-          <div class="hero__can hero__can--front" data-depth="26">
-            <div class="hero__can-float">
-              <img src="assets/img/can-still-760.webp"
-                   srcset="assets/img/can-still-280.webp 280w, assets/img/can-still-420.webp 420w, assets/img/can-still-520.webp 520w, assets/img/can-still-760.webp 760w"
-                   sizes="(max-width: 520px) 35vw, (max-width: 860px) 196px, min(16vw, 232px)" width="760" height="1520"
-                   alt="AQUVA Still, negazirana voda u aluminijskoj limenci od 330 ml"
-                   data-i18n-attr="alt:alt.still" fetchpriority="high" decoding="async">
-            </div>
-          </div>
-        </div>
+        <a class="btn btn--light hero__cta" href="#products" data-magnetic data-hero-in>
+          <span data-i18n="hero.cta">Pogledaj ponudu</span>
+          <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
       </div>
-
-      <a class="scroll-cue" href="#products" data-hero="6">
+      <a class="scroll-cue" href="#philosophy" data-hero-in>
         <span data-i18n="hero.scroll">Dalje</span>
         <span class="scroll-cue__line" aria-hidden="true"></span>
       </a>
     </section>
 
-    <!-- ============ MARQUEE ============ -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          <span data-i18n="marquee.1">Voda u limenci</span><i></i>
-          <span>Still</span><i></i>
-          <span>Sparkling</span><i></i>
-          <span>330 ml</span><i></i>
-          <span data-i18n="marquee.2">Manje plastike</span><i></i>
-          <span data-i18n="marquee.3">Aluminij</span><i></i>
-        </div>
-        <div class="marquee__group">
-          <span data-i18n="marquee.1">Voda u limenci</span><i></i>
-          <span>Still</span><i></i>
-          <span>Sparkling</span><i></i>
-          <span>330 ml</span><i></i>
-          <span data-i18n="marquee.2">Manje plastike</span><i></i>
-          <span data-i18n="marquee.3">Aluminij</span><i></i>
+    <!-- ===== 02 SILHOUETTE — brand story ===== -->
+    <section class="ch story" id="philosophy" aria-labelledby="philosophy-title" data-theme="dark" data-stage-layer="back">
+      <i class="pose" data-pose="silhouette" style="top:16%"></i>
+      <i class="pose" data-pose="silhouette" style="top:46%"></i>
+      <i class="pose" data-pose="side" style="top:78%"></i>
+      <div class="story__pin">
+        <div class="story__statement">
+          <p class="micro"><span class="micro__idx">02</span><span data-i18n="phil.eyebrow">Naša filozofija</span></p>
+          <p class="story__text" data-words data-i18n="phil.text">AQUVA je negazirana i gazirana voda u aluminijskoj limenci, za sve koji žele manje plastike bez komplikacija.</p>
         </div>
       </div>
-    </div>
+      <div class="story__why wrap">
+        <h2 class="title" id="philosophy-title">
+          <span data-split data-i18n="phil.title1">Zašto</span>
+          <span class="serif accent" data-split data-i18n="phil.title2">limenka.</span>
+        </h2>
+        <ol class="pillars">
+          <li class="pillar" data-reveal><span class="pillar__n">01</span><h3 data-i18n="phil.p1t">Voda</h3><p data-i18n="phil.p1">Negazirana ili gazirana. Najbolja kad je hladna.</p></li>
+          <li class="pillar" data-reveal style="--d:.08s"><span class="pillar__n">02</span><h3 data-i18n="phil.p2t">Dizajn</h3><p data-i18n="phil.p2">Jednostavna etiketa i limenka.</p></li>
+          <li class="pillar" data-reveal style="--d:.16s"><span class="pillar__n">03</span><h3 data-i18n="phil.p3t">Aluminij</h3><p data-i18n="phil.p3">Lagan je i može se reciklirati.</p></li>
+        </ol>
+        <p class="story__moment serif" data-reveal data-i18n="moment.tagline">Voda u novom izdanju.</p>
+      </div>
+    </section>
 
-    <!-- ============ PRODUCTS ============ -->
-    <section class="section products" id="products" aria-labelledby="products-title">
-      <div class="container">
-        <header class="section-head">
-          <div>
-            <p class="eyebrow" data-reveal><span data-i18n="products.eyebrow">Proizvodi</span></p>
-            <h2 class="title" id="products-title" data-reveal style="--d:.08s">
-              <span data-i18n="products.title1">Negazirana ili gazirana.</span>
-              <span class="serif" data-i18n="products.title2">Vaš izbor.</span>
-            </h2>
-          </div>
-          <p class="section-head__lead" data-reveal style="--d:.16s">
-            <span class="section-head__line" data-i18n="products.lead1">Obje dolaze u aluminijskoj limenci od 330 ml.</span>
-            <span class="section-head__line" data-i18n="products.lead2">Odaberite onu koja vam najviše odgovara.</span>
+    <!-- ===== 03 ANATOMY — the product ===== -->
+    <section class="ch product" id="products" aria-labelledby="products-title" data-theme="dark" data-stage-layer="front">
+      <i class="pose" data-pose="anatomy" style="top:22%"></i>
+      <i class="pose" data-pose="anatomy" style="top:74%"></i>
+      <div class="product__sticky">
+        <p class="product__ghost" aria-hidden="true"><span data-ghost>STILL</span></p>
+        <header class="product__head">
+          <p class="micro"><span class="micro__idx">03</span><span data-i18n="products.eyebrow">Proizvodi</span></p>
+          <h2 class="title title--md" id="products-title">
+            <span data-split data-i18n="products.title1">Negazirana ili gazirana.</span>
+            <span class="serif accent" data-split data-i18n="products.title2">Vaš izbor.</span>
+          </h2>
+          <p class="product__lead">
+            <span data-i18n="products.lead1">Obje dolaze u aluminijskoj limenci od 330 ml.</span>
+            <span data-i18n="products.lead2">Odaberite onu koja vam najviše odgovara.</span>
           </p>
         </header>
 
-        <div class="product-grid">
-          <!-- data-viewer-slot: reserved mount point for the future interactive 360° can viewer -->
-          <article class="product product--still" data-reveal data-tilt aria-labelledby="still-name">
-            <div class="product__stage" data-viewer-slot="still">
-              <span class="product__word" aria-hidden="true">STILL</span>
-              <div class="product__rings" aria-hidden="true"><span></span><span></span><span></span></div>
-              <img class="product__can" src="assets/img/can-still-760.webp"
-                   srcset="assets/img/can-still-280.webp 280w, assets/img/can-still-420.webp 420w, assets/img/can-still-520.webp 520w, assets/img/can-still-760.webp 760w"
-                   sizes="(max-width: 860px) min(41vw, 236px), min(16.6vw, 252px)" width="760" height="1520" loading="lazy" decoding="async"
-                   alt="AQUVA Still, negazirana voda u aluminijskoj limenci od 330 ml" data-i18n-attr="alt:alt.still">
-              <span class="product__shadow" aria-hidden="true"></span>
-            </div>
-            <div class="product__info">
-              <p class="product__index"><span data-i18n="still.type">Negazirana</span></p>
-              <h3 class="product__name" id="still-name">AQUVA <strong>STILL</strong></h3>
-              <p class="product__tagline" data-i18n="still.tagline">Negazirana voda.</p>
-              <p class="product__desc" data-i18n="still.desc">Negazirana voda kakvu većina nas pije svaki dan. Uz obrok, za stolom ili nakon treninga.</p>
-              <ul class="tags">
-                <li>330 ml</li>
-                <li data-i18n="tags.can">Aluminijska limenka</li>
-                <li data-i18n="still.type">Negazirana</li>
-              </ul>
-            </div>
-          </article>
+        <ul class="callouts" aria-hidden="true">
+          <li class="callout callout--a"><span class="callout__line"></span><span class="callout__k">01</span><span class="callout__v">330 ml</span></li>
+          <li class="callout callout--b"><span class="callout__line"></span><span class="callout__k">02</span><span class="callout__v" data-i18n="tags.can">Aluminijska limenka</span></li>
+          <li class="callout callout--c"><span class="callout__line"></span><span class="callout__k">03</span><span class="callout__v" data-i18n="prod.slim">Slim limenka</span></li>
+        </ul>
 
-          <article class="product product--sparkling" data-reveal data-tilt style="--d:.12s" aria-labelledby="sparkling-name">
-            <div class="product__stage" data-viewer-slot="sparkling">
-              <span class="product__word" aria-hidden="true">SPARKLING</span>
-              <div class="bubbles bubbles--card" data-bubbles="22" aria-hidden="true"></div>
-              <img class="product__can" src="assets/img/can-sparkling-760.webp"
-                   srcset="assets/img/can-sparkling-280.webp 280w, assets/img/can-sparkling-420.webp 420w, assets/img/can-sparkling-520.webp 520w, assets/img/can-sparkling-760.webp 760w"
-                   sizes="(max-width: 860px) min(41vw, 236px), min(16.6vw, 252px)" width="760" height="1520" loading="lazy" decoding="async"
-                   alt="AQUVA Sparkling, gazirana voda u aluminijskoj limenci od 330 ml" data-i18n-attr="alt:alt.sparkling">
-              <span class="product__shadow" aria-hidden="true"></span>
-            </div>
-            <div class="product__info">
-              <p class="product__index"><span data-i18n="sparkling.type">Gazirana</span></p>
-              <h3 class="product__name" id="sparkling-name">AQUVA <strong>SPARKLING</strong></h3>
-              <p class="product__tagline" data-i18n="sparkling.tagline">Gazirana voda.</p>
-              <p class="product__desc" data-i18n="sparkling.desc">Ista voda, s mjehurićima. Dobra sama, uz obrok ili s ledom i kriškom limuna.</p>
-              <ul class="tags">
-                <li>330 ml</li>
-                <li data-i18n="tags.can">Aluminijska limenka</li>
-                <li data-i18n="sparkling.type">Gazirana</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ SUSTAINABILITY: SAY NO TO PLASTIC ============ -->
-    <section class="sustain" id="sustainability" aria-labelledby="sustain-title">
-      <div class="wave wave--top" aria-hidden="true">
-        <svg viewBox="0 0 2880 80" preserveAspectRatio="none" focusable="false"><path d="M0 40Q180 0 360 40T720 40T1080 40T1440 40T1800 40T2160 40T2520 40T2880 40V80H0Z"/></svg>
-      </div>
-
-      <div class="container sustain__intro">
-        <p class="eyebrow eyebrow--light" data-reveal><span data-i18n="sustain.eyebrow">Održivost</span></p>
-        <h2 class="sustain__title" id="sustain-title" data-reveal style="--d:.08s">
-          <span class="sustain__title-a" data-i18n="sustain.title1">Budućnost nije</span>
-          <span class="strike"><span data-i18n="sustain.title2">plastika.</span></span>
-        </h2>
-        <p class="sustain__lead" data-reveal style="--d:.2s" data-i18n="sustain.lead">Aluminijsku limenku biramo umjesto plastične boce. Ambalaža nam je važna koliko i sama voda.</p>
-      </div>
-
-      <div class="container">
-        <ol class="points">
-          <li class="point" data-reveal>
-            <h3 class="point__title" data-i18n="sustain.p1t">Reciklabilan</h3>
-            <p class="point__text" data-i18n="sustain.p1">Aluminijske limenke ulaze u sustave recikliranja koji već postoje u mnogim zemljama.</p>
-          </li>
-          <li class="point" data-reveal style="--d:.1s">
-            <h3 class="point__title" data-i18n="sustain.p2t">Uvijek iznova</h3>
-            <p class="point__text" data-i18n="sustain.p2">Od recikliranog aluminija mogu se raditi nove limenke, i to više puta.</p>
-          </li>
-          <li class="point" data-reveal style="--d:.2s">
-            <h3 class="point__title" data-i18n="sustain.p3t">Umjesto plastične boce</h3>
-            <p class="point__text" data-i18n="sustain.p3">Limenka je jednostavna zamjena za jednokratnu plastičnu bocu.</p>
-          </li>
-          <li class="point" data-reveal style="--d:.3s">
-            <h3 class="point__title" data-i18n="sustain.p4t">Male odluke</h3>
-            <p class="point__text" data-i18n="sustain.p4">Gotovo sve što pijemo dolazi u nekoj ambalaži. Pažljiviji izbor dobar je početak.</p>
-          </li>
-        </ol>
-      </div>
-
-      <!-- Scroll-driven scene -->
-      <div class="pin" id="pin">
-        <div class="pin__sticky">
-          <div class="bubbles bubbles--pin" data-bubbles="18" aria-hidden="true"></div>
-          <p class="pin__word pin__word--a" data-i18n="sustain.less">Manje plastike.</p>
-          <div class="pin__can">
-            <img src="assets/img/can-still-760.webp"
-                 srcset="assets/img/can-still-280.webp 280w, assets/img/can-still-420.webp 420w, assets/img/can-still-520.webp 520w, assets/img/can-still-760.webp 760w"
-                 sizes="(max-width: 860px) min(26vw, 186px), min(13.2vw, 236px)" width="760" height="1520" loading="lazy" decoding="async"
-                 alt="AQUVA Still, negazirana voda u aluminijskoj limenci od 330 ml" data-i18n-attr="alt:alt.still">
+        <div class="product__side">
+          <div class="variant" role="group" aria-label="Odaberite vrstu" data-i18n-attr="aria-label:prod.variant">
+            <button type="button" class="variant__btn" data-variant="still" aria-pressed="true"><span class="variant__dot" aria-hidden="true"></span><span class="variant__name">Still</span><span class="variant__type" data-i18n="still.type">Negazirana</span></button>
+            <button type="button" class="variant__btn" data-variant="sparkling" aria-pressed="false"><span class="variant__dot" aria-hidden="true"></span><span class="variant__name">Sparkling</span><span class="variant__type" data-i18n="sparkling.type">Gazirana</span></button>
           </div>
-          <p class="pin__word pin__word--b" data-i18n="sustain.more">Više aluminija.</p>
-          <p class="pin__note" data-i18n="sustain.note">Vodu popij, limenku recikliraj.</p>
+          <div class="product__panels" aria-live="polite">
+            <article class="product__panel is-active" data-panel="still" aria-labelledby="still-name">
+              <h3 class="product__name" id="still-name">AQUVA <strong>STILL</strong></h3>
+              <p class="product__tagline serif" data-i18n="still.tagline">Negazirana voda.</p>
+              <p class="product__desc" data-i18n="still.desc">Negazirana voda kakvu većina nas pije svaki dan. Uz obrok, za stolom ili nakon treninga.</p>
+              <a class="link-arrow" href="shop/#/still"><span data-i18n="shop.discover">Pogledaj proizvod</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+            <article class="product__panel" data-panel="sparkling" aria-labelledby="sparkling-name" hidden>
+              <h3 class="product__name" id="sparkling-name">AQUVA <strong>SPARKLING</strong></h3>
+              <p class="product__tagline serif" data-i18n="sparkling.tagline">Gazirana voda.</p>
+              <p class="product__desc" data-i18n="sparkling.desc">Ista voda, s mjehurićima. Dobra sama, uz obrok ili s ledom i kriškom limuna.</p>
+              <a class="link-arrow" href="shop/#/sparkling"><span data-i18n="shop.discover">Pogledaj proizvod</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </article>
+          </div>
         </div>
-      </div>
 
-      <div class="wave wave--bottom" aria-hidden="true">
-        <svg viewBox="0 0 2880 80" preserveAspectRatio="none" focusable="false"><path d="M0 40Q180 0 360 40T720 40T1080 40T1440 40T1800 40T2160 40T2520 40T2880 40V80H0Z"/></svg>
-      </div>
-    </section>
-
-    <!-- ============ PHILOSOPHY ============ -->
-    <section class="section philosophy" id="philosophy" aria-labelledby="philosophy-title">
-      <div class="container philosophy__grid">
-        <div class="philosophy__head">
-          <p class="eyebrow" data-reveal><span data-i18n="phil.eyebrow">Naša filozofija</span></p>
-          <h2 class="title" id="philosophy-title" data-reveal style="--d:.08s">
-            <span data-i18n="phil.title1">Zašto</span>
-            <span class="serif" data-i18n="phil.title2">limenka.</span>
-          </h2>
-        </div>
-        <div class="philosophy__body">
-          <p class="philosophy__text" data-words data-i18n="phil.text">AQUVA je negazirana i gazirana voda u aluminijskoj limenci, za sve koji žele manje plastike bez komplikacija.</p>
-          <ul class="pillars">
-            <li class="pillar" data-reveal>
-              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5s-11 13-11 20a11 11 0 0 0 22 0C31 18 20 5 20 5Z"/></svg>
-              <h3 data-i18n="phil.p1t">Voda</h3>
-              <p data-i18n="phil.p1">Negazirana ili gazirana. Najbolja kad je hladna.</p>
-            </li>
-            <li class="pillar" data-reveal style="--d:.1s">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 20 8l12 24"/><path d="M6 27c5-4 9-4 14 0s9 4 14 0"/></svg>
-              <h3 data-i18n="phil.p2t">Dizajn</h3>
-              <p data-i18n="phil.p2">Jednostavna etiketa i limenka.</p>
-            </li>
-            <li class="pillar" data-reveal style="--d:.2s">
-              <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="12" y="5" width="16" height="30" rx="4"/><path d="M14 10h12M14 30h12"/></svg>
-              <h3 data-i18n="phil.p3t">Aluminij</h3>
-              <p data-i18n="phil.p3">Lagan je i može se reciklirati.</p>
-            </li>
-          </ul>
+        <div class="drag" data-drag aria-hidden="true">
+          <span class="drag__hint"><svg viewBox="0 0 40 12" aria-hidden="true"><path d="M1 6h38M6 1 1 6l5 5M34 1l5 5-5 5"/></svg><span data-i18n="prod.drag">Povucite za okretanje</span></span>
         </div>
       </div>
     </section>
 
-    <!-- ============ BRAND MOMENT ============ -->
-    <section class="moment" aria-label="AQUVA Still & Sparkling">
-      <div class="moment__inner container">
-        <p class="moment__quote" data-reveal>
-          <span class="wordmark">AQUVA</span>
-          <span class="serif" data-i18n="moment.tagline">Voda u novom izdanju.</span>
-        </p>
-        <!-- data-viewer-slot: the future 360° experience can replace this static line-up -->
-        <div class="moment__stage" data-viewer-slot="lineup">
-          <figure class="moment__can" data-reveal style="--d:.1s">
-            <img src="assets/img/can-still-760.webp"
-                 srcset="assets/img/can-still-280.webp 280w, assets/img/can-still-420.webp 420w, assets/img/can-still-520.webp 520w, assets/img/can-still-760.webp 760w"
-                 sizes="(max-width: 700px) 112px, min(16.1vw, 220px)" width="760" height="1520" loading="lazy" decoding="async"
-                 alt="AQUVA Still, negazirana voda u aluminijskoj limenci od 330 ml" data-i18n-attr="alt:alt.still">
-            <img class="moment__reflection" src="assets/img/can-still-200.webp" width="200" height="400" loading="lazy" decoding="async" alt="">
-            <figcaption>AQUVA Still</figcaption>
-          </figure>
-          <figure class="moment__can" data-reveal style="--d:.22s">
-            <img src="assets/img/can-sparkling-760.webp"
-                 srcset="assets/img/can-sparkling-280.webp 280w, assets/img/can-sparkling-420.webp 420w, assets/img/can-sparkling-520.webp 520w, assets/img/can-sparkling-760.webp 760w"
-                 sizes="(max-width: 700px) 112px, min(16.1vw, 220px)" width="760" height="1520" loading="lazy" decoding="async"
-                 alt="AQUVA Sparkling, gazirana voda u aluminijskoj limenci od 330 ml" data-i18n-attr="alt:alt.sparkling">
-            <img class="moment__reflection" src="assets/img/can-sparkling-200.webp" width="200" height="400" loading="lazy" decoding="async" alt="">
-            <figcaption>AQUVA Sparkling</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact" aria-labelledby="contact-title">
-      <div class="container contact__inner">
-        <p class="eyebrow" data-reveal><span data-i18n="contact.eyebrow">Kontakt</span></p>
-        <h2 class="title" id="contact-title" data-reveal style="--d:.08s">
-          <span data-i18n="contact.title1">Javite nam se.</span>
+    <!-- ===== 04 ABOVE — packaging advantages ===== -->
+    <section class="ch sustain" id="sustainability" aria-labelledby="sustain-title" data-theme="light" data-stage-layer="back">
+      <i class="pose" data-pose="above" style="top:9%"></i>
+      <i class="pose" data-pose="dial" style="top:30%"></i>
+      <i class="pose" data-pose="dial" style="top:66%"></i>
+      <i class="pose" data-pose="duo" style="top:91%"></i>
+      <div class="sustain__intro wrap">
+        <p class="micro"><span class="micro__idx">04</span><span data-i18n="sustain.eyebrow">Održivost</span></p>
+        <h2 class="title" id="sustain-title">
+          <span data-split data-i18n="sustain.title1">Budućnost nije</span>
+          <span class="strike"><span data-split data-i18n="sustain.title2">plastika.</span><i class="strike__line" aria-hidden="true"></i></span>
         </h2>
-        <p class="contact__text" data-reveal style="--d:.16s" data-i18n="contact.text">Pitanja, ideje ili poslovni upit? Pišite nam i javit ćemo se.</p>
-        <a class="contact__email" href="mailto:info@aquva.hr" data-reveal style="--d:.24s">info@aquva.hr</a>
-        <div class="contact__actions" data-reveal style="--d:.32s">
-          <a class="btn btn--primary" href="mailto:info@aquva.hr">
+        <p class="sustain__lead" data-reveal data-i18n="sustain.lead">Aluminijsku limenku biramo umjesto plastične boce. Ambalaža nam je važna koliko i sama voda.</p>
+      </div>
+      <div class="hs" data-hs>
+        <div class="hs__sticky">
+          <p class="micro hs__label" data-i18n="sustain.count">Četiri razloga</p>
+          <ol class="hs__track" data-hs-track>
+            <li class="hs__item"><span class="hs__num">01</span><h3 class="hs__title" data-i18n="sustain.p1t">Reciklabilan</h3><p class="hs__text" data-i18n="sustain.p1">Aluminijske limenke ulaze u sustave recikliranja koji već postoje u mnogim zemljama.</p></li>
+            <li class="hs__item"><span class="hs__num">02</span><h3 class="hs__title" data-i18n="sustain.p2t">Uvijek iznova</h3><p class="hs__text" data-i18n="sustain.p2">Od recikliranog aluminija mogu se raditi nove limenke, i to više puta.</p></li>
+            <li class="hs__item"><span class="hs__num">03</span><h3 class="hs__title" data-i18n="sustain.p3t">Umjesto plastične boce</h3><p class="hs__text" data-i18n="sustain.p3">Limenka je jednostavna zamjena za jednokratnu plastičnu bocu.</p></li>
+            <li class="hs__item"><span class="hs__num">04</span><h3 class="hs__title" data-i18n="sustain.p4t">Male odluke</h3><p class="hs__text" data-i18n="sustain.p4">Gotovo sve što pijemo dolazi u nekoj ambalaži. Pažljiviji izbor dobar je početak.</p></li>
+          </ol>
+          <span class="hs__progress" aria-hidden="true"><i data-hs-progress></i></span>
+        </div>
+      </div>
+      <div class="duo">
+        <p class="duo__a" data-duo="a" data-i18n="sustain.less">Manje plastike.</p>
+        <p class="duo__b serif" data-duo="b" data-i18n="sustain.more">Više aluminija.</p>
+        <p class="duo__note micro" data-reveal data-i18n="sustain.note">Vodu popij, limenku recikliraj.</p>
+      </div>
+    </section>
+
+    <!-- ===== 05 FORMATION — business ===== -->
+    <section class="ch biz" id="business" aria-labelledby="biz-title" data-theme="dark" data-stage-layer="back">
+      <i class="pose" data-pose="formation" style="top:30%"></i>
+      <i class="pose" data-pose="formationB" style="top:72%"></i>
+      <div class="biz__inner wrap">
+        <p class="micro"><span class="micro__idx">05</span><span data-i18n="biz.eyebrow">Poslovna suradnja</span></p>
+        <h2 class="title" id="biz-title">
+          <span data-split data-i18n="biz.title1">Limenka za</span>
+          <span class="serif accent" data-split data-i18n="biz.title2">svaki stol.</span>
+        </h2>
+        <p class="biz__lead" data-reveal data-i18n="biz.lead">Za hotele, restorane i barove, distributere i trgovine: pišite nam o veleprodaji i poslovnoj suradnji. AQUVA stiže početkom 2027.</p>
+        <ol class="biz__list">
+          <li data-reveal><span>01</span><span data-i18n="biz.s1">Hoteli</span></li>
+          <li data-reveal style="--d:.06s"><span>02</span><span data-i18n="biz.s2">Restorani i barovi</span></li>
+          <li data-reveal style="--d:.12s"><span>03</span><span data-i18n="biz.s3">Distributeri</span></li>
+          <li data-reveal style="--d:.18s"><span>04</span><span data-i18n="biz.s4">Trgovine</span></li>
+        </ol>
+        <div class="biz__actions" data-reveal>
+          <a class="btn btn--light" href="mailto:info@aquva.hr?subject=Poslovni%20upit%20%E2%80%94%20AQUVA" data-i18n-attr="href:biz.mailto" data-magnetic>
+            <span data-i18n="biz.cta">Pošaljite poslovni upit</span>
+            <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <p class="biz__note" data-i18n="shop.inquiryText">Za informacije o proizvodima, narudžbama, veleprodaji i poslovnoj suradnji javite nam se putem e-maila.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 06 RETURN — contact ===== -->
+    <section class="ch contact" id="contact" aria-labelledby="contact-title" data-theme="dark" data-stage-layer="front">
+      <i class="pose" data-pose="return" style="top:50%"></i>
+      <div class="contact__inner wrap">
+        <p class="micro"><span class="micro__idx">06</span><span data-i18n="contact.eyebrow">Kontakt</span></p>
+        <h2 class="title title--xl" id="contact-title"><span data-split data-i18n="contact.title1">Javite nam se.</span></h2>
+        <p class="contact__text" data-reveal data-i18n="contact.text">Pitanja, ideje ili poslovni upit? Pišite nam i javit ćemo se.</p>
+        <a class="contact__email" href="mailto:info@aquva.hr" data-magnetic data-magnetic-strength=".18"><span>info@aquva.hr</span></a>
+        <div class="contact__row" data-reveal>
+          <a class="btn btn--light" href="mailto:info@aquva.hr" data-magnetic>
             <span data-i18n="contact.write">Pošaljite e-mail</span>
             <svg class="btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <span class="contact__or micro" data-i18n="contact.or">ili nas pratite</span>
+          <a class="contact__ig" href="https://www.instagram.com/aquva.water/" target="_blank" rel="noopener noreferrer" aria-label="AQUVA na Instagramu: @aquva.water (otvara se u novoj kartici)" data-i18n-attr="aria-label:footer.instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.25" y="3.25" width="17.5" height="17.5" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="dotfill" cx="17.3" cy="6.7" r="1.1"/></svg>
+            <span>@aquva.water</span>
           </a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ============ FOOTER ============ -->
+  <!-- ================= FOOTER ================= -->
   <footer class="footer">
-    <div class="container">
+    <i class="pose" data-pose="exit" style="top:100%"></i>
+    <div class="wrap">
+      <p class="footer__line" aria-hidden="true"><span data-i18n="footer.line">Novi val svježine.</span></p>
       <div class="footer__top">
         <div class="footer__brand">
           <a class="brand" href="#home" aria-label="AQUVA">
-            <img class="brand__mark" src="assets/img/aquva-mark-320.webp" srcset="assets/img/aquva-mark-160.webp 160w, assets/img/aquva-mark-320.webp 320w" sizes="56px" alt="" width="320" height="256" loading="lazy">
+            <img class="brand__mark" src="assets/img/aquva-mark-320.webp" srcset="assets/img/aquva-mark-160.webp 160w, assets/img/aquva-mark-320.webp 320w" sizes="48px" alt="" width="320" height="256" loading="lazy">
             <span class="wordmark">AQUVA</span>
           </a>
-          <p class="footer__tagline" data-i18n="footer.tagline">Okus pravog osvježenja.</p>
+          <p class="footer__tagline serif" data-i18n="footer.tagline">Okus pravog osvježenja.</p>
         </div>
         <nav class="footer__nav" aria-label="Navigacija u podnožju" data-i18n-attr="aria-label:a11y.navFooter">
           <a href="#home" data-i18n="nav.home">Početna</a>
           <a href="#products" data-i18n="nav.products">Proizvodi</a>
           <a href="#philosophy" data-i18n="nav.philosophy">Naša filozofija</a>
           <a href="#sustainability" data-i18n="nav.sustainability">Održivost</a>
+          <a href="#business" data-i18n="nav.business">Partneri</a>
           <a href="#contact" data-i18n="nav.contact">Kontakt</a>
           <a href="shop/" data-i18n="nav.shop">Trgovina</a>
         </nav>
@@ -610,7 +485,7 @@
         </div>
       </div>
       <div class="footer__bottom">
-        <p>© <span id="year">2026</span> AQUVA. <span data-i18n="footer.rights">Sva prava pridržana.</span></p>
+        <p>© <span id="year">2026</span> AQUVA D.P. d.o.o. <span data-i18n="footer.rights">Sva prava pridržana.</span></p>
         <div class="footer__links">
           <a href="/privatnost/" data-i18n="footer.privacy">Privatnost</a>
           <a href="/impressum/" data-i18n="footer.impressum">Impressum</a>
@@ -621,7 +496,7 @@
     </div>
   </footer>
 
-  <!-- ============ PRIVACY ============ -->
+  <!-- ================= PRIVACY ================= -->
   <dialog class="dialog" id="privacy" aria-labelledby="privacy-title">
     <div class="dialog__inner">
       <button class="dialog__close" type="button" id="privacyClose" aria-label="Zatvori" data-i18n-attr="aria-label:a11y.close">
@@ -636,10 +511,13 @@
     </div>
   </dialog>
 
-  <noscript><style>.loader{display:none!important}</style></noscript>
   <button class="to-top" type="button" aria-label="Natrag na vrh" data-i18n-attr="aria-label:footer.top" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+    <span class="to-top__roll" aria-hidden="true">
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M12 19.5V4.5M6 10.5l6-6 6 6"/></svg>
+      <svg viewBox="0 0 24 24" focusable="false"><path d="M12 19.5V4.5M6 10.5l6-6 6 6"/></svg>
+    </span>
   </button>
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__label" data-i18n="prod.cursor">Okreni</span></div>
   <!-- AQUVA supervised GitHub publishing test -->
 </body>
 </html>

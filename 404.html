@@ -9,16 +9,16 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png">
   <style>
     @font-face { font-family: "Jost"; font-weight: 300 600; font-display: swap; src: url("/assets/fonts/jost-latin.woff2") format("woff2"); }
-    :root { --navy: #0A2A6B; --blue: #0B72E0; --sky: #EAF3FD; }
+    :root { --navy: #063B7A; --blue: #0B83D5; --ice: #E5F4FF; }
     * { box-sizing: border-box; }
     body { margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center; padding: 24px; text-align: center;
-      font-family: "Jost", Arial, sans-serif; color: var(--navy); background: linear-gradient(180deg, #fff, var(--sky)); }
-    img { width: 72px; height: auto; margin: 0 auto 28px; display: block; }
+      font-family: "Jost", Arial, sans-serif; color: #EEF7FF; background: radial-gradient(90% 70% at 50% 40%, #072752 0%, #041A3A 42%, #020B1A 100%); }
+    img { width: 72px; height: auto; margin: 0 auto 28px; display: block; filter: brightness(0) invert(1); }
     h1 { margin: 0; font-size: clamp(64px, 16vw, 160px); font-weight: 300; line-height: 1; letter-spacing: -.04em; }
-    p { margin: 18px 0 36px; color: rgba(10,42,107,.66); font-size: 18px; font-weight: 300; }
-    a { display: inline-flex; align-items: center; height: 54px; padding: 0 28px; border-radius: 999px; background: var(--navy); color: #fff;
+    p { margin: 18px 0 36px; color: rgba(229,244,255,.74); font-size: 18px; font-weight: 300; }
+    a { display: inline-flex; align-items: center; height: 54px; padding: 0 28px; border-radius: 999px; background: var(--ice); color: var(--navy);
       text-decoration: none; font-size: 13px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; transition: background .4s; }
-    a:hover { background: var(--blue); }
+    a:hover { background: #fff; }
   </style>
 </head>
 <body>

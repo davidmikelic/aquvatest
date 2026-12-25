@@ -1,0 +1,55 @@
+/* =========================================================================
+   AQUVA 2027 — legal pages (Impressum /impressum/, privacy policy /privatnost/)
+   Light "ice" page like the shop; header, menu, footer and dialogs come from aquva.css.
+   ========================================================================= */
+.page-legal { color: var(--navy); background: linear-gradient(180deg, var(--ice) 0, #F5FAFF 460px, var(--white) 860px); }
+/* long texts scroll under the fixed header: keep it opaque there so the menu stays readable */
+.page-legal .header.is-scrolled::before { background: rgba(240, 248, 255, .96); box-shadow: 0 1px 0 var(--line); }
+html.menu-open .page-legal .header::before { opacity: 0; }
+.legal { padding: calc(var(--header-h) + clamp(48px, 8vw, 120px)) 0 clamp(80px, 11vw, 160px); }
+.legal__inner { width: min(880px, 100% - 2 * var(--gutter)); margin-inline: auto; }
+.legal__title { margin: 22px 0 0; font-size: clamp(40px, 6.4vw, 96px); font-weight: 300; line-height: 1; letter-spacing: -.035em; text-wrap: balance; overflow-wrap: break-word; }
+.legal__updated { margin-top: 20px; font-size: 13.5px; color: var(--ink-soft); }
+.legal__lead { margin-top: clamp(24px, 3vw, 36px); font-size: clamp(17px, 1.4vw, 21px); color: var(--ink-soft); }
+.legal__toc { margin-top: clamp(36px, 5vw, 60px); padding: clamp(24px, 3vw, 36px) 0; border-block: 1px solid var(--line); }
+.legal__toc-title { font-size: 11.5px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--blue-text); }
+.legal__toc ol { margin-top: 18px; display: grid; gap: 8px 40px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.legal__toc a { display: inline-block; padding: 2px 0; font-size: 15px; color: var(--ink); transition: color .3s var(--ease); }
+.legal__toc a:hover { color: var(--blue-text); }
+.legal__section { margin-top: clamp(48px, 6vw, 80px); scroll-margin-top: calc(var(--header-h) + 24px); }
+.legal h2 { margin: 0 0 18px; font-size: clamp(26px, 2.7vw, 38px); font-weight: 300; line-height: 1.15; letter-spacing: -.025em; }
+.legal h3 { margin: 28px 0 10px; font-size: clamp(18px, 1.5vw, 21px); font-weight: 500; }
+.legal__body p, .legal__body li { color: var(--ink-soft); }
+.legal__body p + p, .legal__body p + ul, .legal__body ul + p, .legal__body p + .legal__todo, .legal__body .legal__todo + p { margin-top: 14px; }
+.legal__body ul { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 8px; list-style: disc; }
+.legal__body li::marker { color: var(--blue); }
+.legal__body a, .legal__body .link-btn { color: var(--blue-text); font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+.legal__body a:hover, .legal__body .link-btn:hover { color: var(--navy); }
+.legal__body code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; color: var(--navy); overflow-wrap: anywhere; }
+/* open points, still to be confirmed: clearly marked, never presented as facts */
+.legal__todo { display: block; padding: 10px 14px; border: 1px dashed #B26A00; border-radius: 12px; background: #FFF6E5; color: #6B3E00 !important; font-weight: 400 !important; font-size: 15px; }
+dd.legal__todo { margin: 0; }
+.legal__dl { margin: 0; border-top: 1px solid var(--line); }
+.legal__row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 6px 32px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.legal__row dt { padding-top: 4px; font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-text); }
+.legal__row dd { margin: 0; color: var(--ink); font-weight: 400; }
+.legal__row dd span { display: block; }
+.legal__table { width: 100%; margin-top: 22px; border-collapse: collapse; font-size: 15px; }
+.legal__table caption { padding-bottom: 12px; text-align: left; font-size: 12px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--blue-text); }
+.legal__table th, .legal__table td { padding: 12px 14px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+.legal__table th { font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+.legal__table td { color: var(--ink-soft); }
+.legal__table td code { white-space: nowrap; }
+.legal__table td small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--ink-faint); }
+.legal__table .legal__todo { margin-top: 8px; font-size: 13.5px; }
+@media (max-width: 760px) {
+  .legal__toc ol { grid-template-columns: 1fr; }
+  .legal__row { grid-template-columns: 1fr; padding: 14px 0; }
+  .legal__table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .legal__table, .legal__table caption, .legal__table tbody, .legal__table tr, .legal__table td { display: block; width: 100%; }
+  .legal__table tr { padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .legal__table td { padding: 3px 0; border: 0; }
+  .legal__table td::before { content: attr(data-label); display: block; font-size: 11.5px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--blue-text); }
+  .legal__table td:first-child::before { display: none; }
+  .legal__table td:first-child { font-size: 16px; }
+}
