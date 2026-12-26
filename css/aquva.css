@@ -598,6 +598,8 @@ html.no-motion .strike__line { --strike: 1; }
 .hs__progress { position: absolute; left: 44vw; right: var(--gutter); bottom: calc(10 * var(--lh)); height: 1px; background: var(--rule); }
 .hs__progress i { position: absolute; inset: 0; background: var(--fg); transform-origin: left; transform: scaleX(var(--p, 0)); }
 .duo { position: relative; min-height: calc(130 * var(--lh)); display: grid; align-content: center; gap: calc(2 * var(--lh)); padding: 0 var(--gutter); overflow: hidden; }
+/* only the portrait journey needs this box, elsewhere it does not exist */
+.duo__stick { display: contents; }
 .duo__a, .duo__b { font-size: min(10vw, calc(19 * var(--lh))); font-weight: 300; letter-spacing: -.045em; line-height: .95; white-space: nowrap; }
 .duo__a { justify-self: start; }
 .duo__b { justify-self: end; color: var(--accent); letter-spacing: -.02em; }
@@ -911,6 +913,51 @@ html.js [data-reveal].is-in { opacity: 1; transform: none; }
 ::view-transition-new(root) { animation: vtIn .7s var(--ease) both; }
 @keyframes vtOut { to { opacity: 0; transform: scale(.985); filter: blur(6px); } }
 @keyframes vtIn { from { opacity: 0; transform: scale(1.01); } }
+
+/* =========================================================================
+   PORTRAIT JOURNEY — phones and tablets held upright (automation/frontend/src/journey.js)
+   As on a computer the can stays on the screen all the way. Every chapter keeps a place free for it: the lists stand in the left
+   column (62 % of the width) with the can on their right; statement, product, message and contact are pinned while they are read.
+   ========================================================================= */
+@media (max-aspect-ratio: 20/21) {
+  [data-gives] { transition: transform 1.4s var(--ease) var(--d, 0s) !important; }     /* their opacity follows the page itself */
+
+  .story__why > *, .sustain__intro > *, .hs__sticky > * { max-width: calc(62vw - var(--gutter)); }
+  .story__why .title::before, .story__why .pillars::before { display: none; }
+  .story__why { padding-top: calc(4 * var(--lh)); }
+  .story { padding-bottom: calc(12 * var(--lh)); }
+  .story__why .title, .sustain__intro .title { font-size: min(9.4vw, 76px); }
+  .pillar { grid-template-columns: 30px 1fr; column-gap: 12px; }
+  .pillar h3 { overflow-wrap: anywhere; }
+
+  .product { height: calc(250 * var(--lh)); }
+
+  .sustain__intro { padding: calc(20 * var(--lh)) 0 calc(8 * var(--lh)); }
+  .hs__item { grid-template-columns: 1fr; padding: 26px 0 30px; }
+  .hs__num { font-size: 40px; margin-bottom: 16px; }
+  .hs__title { font-size: clamp(23px, 6.2vw, 40px); }
+  .hs__sticky { padding-bottom: calc(6 * var(--lh)); }
+
+  .duo { display: block; align-content: normal; min-height: 0; height: calc(185 * var(--lh)); padding: 0; overflow: visible; }
+  .duo__stick { display: grid; grid-template-rows: auto auto 1fr; gap: calc(1 * var(--vh)); position: sticky; top: 0; height: calc(100 * var(--vh)); overflow: hidden;
+    padding: calc(var(--header-h) + calc(3 * var(--vh))) var(--gutter) calc(34px + env(safe-area-inset-bottom)); }
+  .duo__a, .duo__b { font-size: min(13.4vw, 112px); }
+  .duo__note { align-self: end; margin: 0; }
+
+  .biz { padding: calc(56 * var(--lh)) 0 calc(16 * var(--lh)); }
+
+  .biz__actions .btn { max-width: 360px; }
+
+  .contact { display: block; height: calc(155 * var(--lh)); padding: 0; }
+  .contact__inner { position: sticky; top: 0; height: calc(100 * var(--vh)); padding-top: calc(var(--header-h) + calc(2 * var(--vh))); }
+  .contact__inner > .micro { display: flex; }
+  .contact__inner .title { margin-top: 16px; font-size: min(12.6vw, 104px); }
+  .contact__text { margin-top: 16px; }
+  .contact__email { margin-top: calc(5 * var(--vh)); font-size: min(8.6vw, 72px); }
+  .contact__row { flex-direction: column; align-items: flex-start; gap: 16px; margin-top: calc(4 * var(--vh)); }
+  /* the deep water closes over the can before the first line of the footer arrives */
+  html.journey .footer { padding-top: 110px; background: linear-gradient(180deg, rgba(2, 11, 26, 0) 0, rgba(2, 11, 26, .97) 96px, var(--abyss) 150px); }
+}
 
 /* =========================================================================
    REDUCED MOTION — everything visible, no scrubbing, no smooth scroll

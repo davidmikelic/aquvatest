@@ -54,14 +54,13 @@
   <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jost-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-  <link rel="modulepreload" href="js/exp/experience.js?v=20261225e" fetchpriority="low">
-  <link rel="modulepreload" href="js/exp/stage-VX7X6HFO.js" fetchpriority="low" data-stage-chunk>
+  <link rel="modulepreload" href="js/exp/experience.js?v=20261226a" fetchpriority="low">
+  <link rel="modulepreload" href="js/exp/stage-W2F5SPCT.js" fetchpriority="low" data-stage-chunk>
   <link rel="modulepreload" href="js/exp/chunk-O2XFH626.js" fetchpriority="low" data-stage-chunk>
-  <!-- 3D stage data: same CORS mode and URLs as the loader in src/stage.js (2048 px labels on desktop, 1024 px on touch / small screens) -->
+  <!-- 3D stage data: same CORS mode and URLs as the loader in src/stage.js -->
   <link rel="preload" href="/assets/3d/can-profile.json?v=8e92d12e" as="fetch" crossorigin="anonymous" fetchpriority="low">
-  <link rel="preload" href="/assets/3d/label-still-2048.webp?v=8e92d12e" as="fetch" crossorigin="anonymous" media="(hover: hover) and (pointer: fine) and (min-width: 600px) and (min-height: 600px)" fetchpriority="low">
-  <link rel="preload" href="/assets/3d/label-still-1024.webp?v=8e92d12e" as="fetch" crossorigin="anonymous" media="not all and (hover: hover) and (pointer: fine) and (min-width: 600px) and (min-height: 600px)" fetchpriority="low">
-  <link rel="stylesheet" href="css/aquva.css?v=20261225e">
+  <link rel="preload" href="/assets/3d/label-still-2048.webp?v=8e92d12e" as="fetch" crossorigin="anonymous" fetchpriority="low">
+  <link rel="stylesheet" href="css/aquva.css?v=20261226a">
 
   <script>
     /* Before first paint: JS styles, language (URL > manual > browser > EN; crawlers HR), pre-launch
@@ -115,7 +114,7 @@
        js/analytics.js (first-party AQUVA Analytics) checks the analytics consent itself. -->
   <!-- The cinematic layer (3D can, smooth scroll, motion). Loaded after the scripts above; the page is
        complete and usable without it. -->
-  <script type="module" src="js/exp/experience.js?v=20261225e"></script>
+  <script type="module" src="js/exp/experience.js?v=20261226a"></script>
 
   <script type="application/ld+json">
   {
@@ -409,9 +408,11 @@
         </div>
       </div>
       <div class="duo">
-        <p class="duo__a" data-duo="a" data-i18n="sustain.less">Manje plastike.</p>
-        <p class="duo__b serif" data-duo="b" data-i18n="sustain.more">Više aluminija.</p>
-        <p class="duo__note micro" data-reveal data-i18n="sustain.note">Vodu popij, limenku recikliraj.</p>
+        <div class="duo__stick">
+          <p class="duo__a" data-duo="a" data-i18n="sustain.less">Manje plastike.</p>
+          <p class="duo__b serif" data-duo="b" data-i18n="sustain.more">Više aluminija.</p>
+          <p class="duo__note micro" data-reveal data-i18n="sustain.note">Vodu popij, limenku recikliraj.</p>
+        </div>
       </div>
     </section>
 
